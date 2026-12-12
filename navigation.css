@@ -56,4 +56,21 @@
   .site-header .explore-panel a,.site-header .explore-panel .explore-soon{font-size:16px;padding:9px 12px}
   .gallery-face .archive-link{font-size:13px}
 }
+@media(max-width:339px){
+  .site-header{column-gap:4px;padding-inline:8px}
+  .site-header .brand{width:62px}
+  .menu-toggle{gap:4px;padding-inline:5px}
+  .site-header .header-status .action-link{padding-inline:7px}
+}
+@media(max-height:480px){
+  [id]{scroll-margin-top:88px}
+}
+@media(min-width:760px) and (max-height:480px){
+  .explore-panel{max-height:calc(100dvh - 96px);overflow-y:auto}
+}
+@media(min-width:520px) and (max-width:759px) and (max-height:480px){
+  .navigation-ready .site-header.menu-is-open .site-nav{display:grid;grid-template-columns:2fr 3fr;padding-block:0}
+  .site-header .site-nav>a{grid-column:1}
+  .explore-menu{grid-column:2;grid-row:1/6}
+}
 @media(prefers-reduced-motion:reduce){.explore-menu>summary::after{transition:none}}

@@ -124,7 +124,8 @@
   .page-hero{padding:110px 24px 62px}
   .page-hero-inner{grid-template-columns:minmax(0,1fr);gap:24px}
   .support-page h1{font-size:49px;max-width:13ch;margin-bottom:18px}
-  .support-page h1.long-title{font-size:clamp(30px,8.9vw,46px);max-width:none}
+  .support-page h1.long-title{font-size:clamp(24px,8.9vw,46px);max-width:none}
+  .support-page h2{font-size:clamp(24px,8.9vw,29px)}
   .page-hero .eyebrow{font-size:21px;margin-bottom:14px}
   .page-intro{font-size:17px;line-height:1.65}
   .hero-illustration{height:160px;width:230px;justify-self:end;margin-top:-10px}
@@ -161,3 +162,4 @@
     .support-footer-inner{display:block}
   .support-footer nav{margin-top:18px;gap:0 20px}
 }
+@media(max-height:540px){.page-index{position:static}}

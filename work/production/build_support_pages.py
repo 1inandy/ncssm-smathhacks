@@ -30,7 +30,7 @@ def header(current=""):
 def footer():
     return '''<footer class="support-footer"><div class="support-footer-inner">
     <div><p>Made with ❤️ by SMathHacks 2027</p><p>Bits &amp; Bites · NCSSM</p></div>
-    <nav aria-label="Footer navigation"><a href="index.html">Back to the hillside</a><a href="resources.html">Resources</a><a href="past-events.html">Past Events</a><a href="mailto:smathhacks@ncssm.edu">Contact us</a></nav>
+    <nav aria-label="Footer navigation"><a href="index.html">Back to the hillside</a><a href="resources.html">Resources</a><a href="past-events.html">Past Events</a><a href="index.html#updates">Contact us</a></nav>
   </div></footer>'''
 
 
@@ -95,9 +95,9 @@ def page(slug, title, description, eyebrow, intro, art, sections, body, scripts=
   <title>{title} | SMathHacks 2027</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/smathhacks-full-color.svg">
   <link rel="stylesheet" href="hillside.css?v=assets-tidy">
-  <link rel="stylesheet" href="navigation.css?v=assets-tidy">
-  <link rel="stylesheet" href="support.css?v=hero-photo">
-  {'<link rel="stylesheet" href="photo-viewer.css">' if viewer else ''}
+  <link rel="stylesheet" href="navigation.css?v=responsive">
+  <link rel="stylesheet" href="support.css?v=responsive">
+  {'<link rel="stylesheet" href="photo-viewer.css?v=responsive">' if viewer else ''}
 </head>
 <body class="support-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -167,7 +167,7 @@ page("resources", "Resources", "Hackathon essentials, beginner guides, software 
       <section id="first-hackathon" aria-labelledby="first-hackathon-title"><h2 id="first-hackathon-title">Your first hackathon?</h2><p class="section-intro">Start here. You don’t need to have it all figured out before you arrive.</p><div class="announcement"><p class="quiet-note">The learning guides below were shared for SMathHacks 2026. They’re here as references; dates, event rules, and equipment details may change for 2027.</p></div><ul class="resource-list">{first}</ul><div class="inline-links"><a href="index.html#faq">Read the FAQs →</a></div></section>
       <section id="software" aria-labelledby="software-title"><h2 id="software-title">Software &amp; development</h2><ul class="resource-list">{software}</ul></section>
       <section id="hardware" aria-labelledby="hardware-title"><h2 id="hardware-title">Hardware &amp; electronics</h2><ul class="resource-list">{hardware}</ul></section>
-      <section id="keep-building" aria-labelledby="keep-building-title"><h2 id="keep-building-title">Keep your idea growing.</h2><p>Looking for mentorship, funding, or a next step after the hackathon? Explore the Colopy Entrepreneurship Program at NCSSM.</p><a class="trail-link" href="entrepreneurship-in-nc.html">Entrepreneurship in NC →</a><p class="archive-source">Learning links carried over from the <a href="https://smathhacks.ncssm.edu/resources">2026 Resources page</a>. Need a hand? Email <a href="mailto:smathhacks@ncssm.edu">smathhacks@ncssm.edu</a>.</p></section>''')
+      <section id="keep-building" aria-labelledby="keep-building-title"><h2 id="keep-building-title">Keep your idea growing.</h2><p>Looking for mentorship, funding, or a next step after the hackathon? Explore the Colopy Entrepreneurship Program at NCSSM.</p><a class="trail-link" href="entrepreneurship-in-nc.html">Entrepreneurship in NC →</a><p class="archive-source">Learning links carried over from the <a href="https://smathhacks.ncssm.edu/resources">2026 Resources page</a>. Need a hand? Email smathhacks [at] ncssm [dot] edu.</p></section>''')
 
 
 photo_alts = {

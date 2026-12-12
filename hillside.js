@@ -1,15 +1,16 @@
 // One continuous hillside. Every object has a fixed home on a terrain tier; native scroll is the camera.
 // Two compositions of the same world: `wide` (desktop, 1440 units across) and `tall` (phone, 600 across).
 import CRESTS from './crests.js';
-import { layoutSkyAnnouncements } from './sky-announcements.js';
+import { itemShadow, postShadow } from './hillside-shadows.js';
+import { layoutSkyAnnouncements } from './sky-announcements.js?v=parallax';
 import { placeTrailBoard } from './trail-boards.js?v=theme-note';
 
 const A = 'assets/mvp/', P = A + 'props/', E = A + 'environment/', H_ = 'assets/hillside/';
-// name: [src, intrinsic width, intrinsic height]
+// name: [src, intrinsic width, intrinsic height, optional ground line from the top]
 const ART = {
   cloudLong: [E + 'atmosphere/cloud-long.webp', 1000, 181], cloudPuff: [E + 'atmosphere/cloud-puff.webp', 1000, 358], cloudWisp: [E + 'atmosphere/cloud-wisp.webp', 1000, 159],
   tower: [E + 'atmosphere/morganton-water-tower.webp', 587, 1000],
-  watts: [H_ + 'watts.webp', 640, 394], barn: [H_ + 'morganton-barn.webp', 700, 345], sphere: [H_ + 'sphere-monument.webp', 420, 394], tetra: [H_ + 'tetragranny.webp', 420, 411],
+  watts: [H_ + 'watts.webp', 640, 394, 362], barn: [H_ + 'morganton-barn.webp', 700, 345], sphere: [H_ + 'sphere-monument.webp', 420, 394], tetra: [H_ + 'tetragranny.webp', 420, 411],
   gate: [H_ + 'fruit-circuit-gate.webp', 420, 345], pinwheel: [H_ + 'pixel-pinwheel.webp', 388, 420], pump: [H_ + 'drip-irrigation-pump.webp', 420, 373],
   crate: [H_ + 'harvest-crate.webp', 420, 238], solar: [H_ + 'leaf-solar-charger.webp', 420, 407], drawers: [H_ + 'component-drawers.webp', 420, 371],
   breadboard: [H_ + 'toast-breadboard.webp', 420, 331], battery: [H_ + 'bubble-tea-battery.webp', 405, 420],
@@ -31,11 +32,6 @@ const STRIP = {
   edge: n => H_ + `terrain/${n}-edge.webp`, ground: n => H_ + `terrain/${n}-ground.webp`, tileAspect: 169 / 1600, fadeFrom: .793,
   base: { 'far-ridge-right': '#adbd68', 'middle-hill-left': '#6e904b', 'middle-hill-right': '#769853', 'near-bank': '#567949', 'front-bank': '#3c5a37' },
 };
-// How an object meets the ground: what grows over its base.
-const KIND = {
-  watts: 'landmark', barn: 'landmark', sphere: 'landmark', tetra: 'landmark', tower: 'landmark', gate: 'landmark', notice: 'landmark',
-  bit: 'character', amp: 'character', bite: 'character', bench: 'furniture', desk: 'furniture',
-};
 // Where things rest on a support: the middle of its painted top face, as a fraction of image height.
 const SURFACE = { bench: .12, desk: .14 };
 
@@ -53,18 +49,17 @@ const SURFACE = { bench: .12, desk: .14 };
 //   (soil or trodden grass) under a station.
 const LAYOUTS = {
   wide: {
-    W: 1440, sky: 1100,
+    W: 1440,
     clouds: [['cloudWisp', 470, 30, 440], ['cloudLong', 1080, 60, 640], ['cloudPuff', 760, 240, 230], ['cloudPuff', 1350, 260, 290],
-      ['cloudWisp', 1240, 470, 300], ['cloudLong', 300, 600, 400]],
-    hero: { x: 96, y: 130, w: 540 },
+      ['cloudWisp', 1240, 470, 300], ['cloudLong', 770, 600, 300]],
     tiers: [
       { id: 'ridge', strip: 'far-ridge-right', crest: 650, span: 1.2, depth: .22, items: [
-        { a: 'tower', x: 770, w: 104, sink: 16 }, { a: 'watts', x: 1100, w: 500, sink: 60 } ] },
+        { a: 'tower', x: 770, w: 104, sink: 16 }, { a: 'watts', x: 1100, w: 500, sink: 16 } ] },
       { id: 'meadow', strip: 'middle-hill-left', crest: 770, span: 1.1, flip: true, depth: .09, items: [
         { a: 'pinwheel', x: 1390, w: 84, sink: 18, cls: 'sway slow' } ] },
-      { id: 'gate', strip: 'near-bank', crest: 868, pathW: 30, via: [[884, 888], [876, 960]],
+      { id: 'gate', strip: 'near-bank', crest: 918, pathW: 30, via: [[884, 918], [876, 970]],
         clearing: { copy: 'about', x: 140, y: 1040, w: 1160, h: 0, gap: 140, in: .9, out: .5 }, items: [
-        { a: 'gate', x: 880, w: 210, sink: 30 } ] },
+        { a: 'gate', x: 880, w: 172, sink: 30 } ] },
       { id: 'themeStop', strip: 'middle-hill-left', crest: 1080, span: 1.2, pathW: 42,
         trail: { kind: 'theme', x: 370, w: 600, ground: 1250, gap: -120 },
         signpost: { x: 1090, w: 460 }, items: [] },
@@ -93,7 +88,7 @@ const LAYOUTS = {
         clearing: { copy: 'bite', x: 140, y: 3300, w: 520, h: 295, in: .6, out: .7 }, items: [
         { a: 'bed', kind: 'trodden', x: 1140, ground: 3480, w: 560, h: 90 },
         { a: 'desk', x: 1060, w: 320, ground: 3470, id: 'desk' },
-        { on: 'desk', a: 'controller', dx: -80, w: 105 }, { on: 'desk', a: 'printer', dx: 70, w: 92 },
+        { on: 'desk', a: 'controller', dx: -80, w: 105, sink: 7 }, { on: 'desk', a: 'printer', dx: 70, w: 92 },
         { a: 'bite', x: 1265, w: 195, ground: 3505 } ] },
 
       { id: 'fieldBack', strip: 'middle-hill-left', crest: 3900, span: 1.2, pathW: 114, via: [[600, 3950], [760, 4060]], items: [
@@ -124,53 +119,55 @@ const LAYOUTS = {
     ],
   },
   tall: {
-    W: 600, sky: 1300,
-    clouds: [['cloudWisp', 420, 50, 300], ['cloudPuff', 520, 850, 170], ['cloudLong', 150, 760, 340], ['cloudPuff', 500, 720, 200]],
-    hero: { x: 40, y: 140, w: 520 },
+    W: 600,
+    clouds: [['cloudPuff', 550, 740, 170], ['cloudLong', 115, 653, 275], ['cloudPuff', 525, 640, 170]],
     tiers: [
       { id: 'ridge', strip: 'far-ridge-right', crest: 900, span: 1.9, depth: .2, items: [
-        { a: 'tower', x: 230, w: 62, sink: 10 }, { a: 'watts', x: 420, w: 300, sink: 36 } ] },
-      { id: 'meadow', strip: 'middle-hill-left', crest: 985, span: 1.9, flip: true, depth: .08, items: [
+        { a: 'tower', x: 140, w: 84, sink: 5 }, { a: 'watts', x: 390, w: 366, sink: 15 } ] },
+      { id: 'meadow', strip: 'middle-hill-left', crest: 1015, span: 1.9, flip: true, depth: .08, items: [
         { a: 'pinwheel', x: 80, w: 60, sink: 12, cls: 'sway slow' } ] },
-      { id: 'gate', strip: 'near-bank', crest: 1070, span: 1.9, pathW: 24, via: [[332, 1088], [332, 1120]],
+      { id: 'gate', strip: 'near-bank', crest: 1172, span: 1.9, pathW: 24, via: [[332, 1180], [332, 1210]],
         clearing: { copy: 'about', x: 50, y: 1280, w: 500, h: 0, gap: 120, in: .6, out: .5 }, items: [
-        { a: 'gate', x: 330, w: 160, sink: 22 } ] },
+        { a: 'gate', x: 330, w: 140, sink: 22 } ] },
       { id: 'themeStop', strip: 'middle-hill-left', crest: 1300, span: 2, pathW: 32,
         trail: { kind: 'theme', x: 300, w: 530, ground: 1740, gap: 100 },
         signpost: { x: 300, w: 500 }, items: [] },
-      { id: 'sphere', strip: 'middle-hill-right', crest: 1220, span: 2, pathW: 36, via: [[482, 1275], [470, 1330]], items: [
-        { a: 'sphere', x: 548, w: 140, sink: 40 } ] },
-      { id: 'garden', strip: 'near-bank', crest: 1340, span: 2.1, flip: true, pathW: 54, via: [[488, 1410], [470, 1510]],
-        clearing: { copy: 'societal-impact', x: 50, y: 1600, w: 500, h: 620, in: .8, out: .3 }, items: [
-        { a: 'bed', kind: 'soil', x: 125, sink: 40, w: 200, h: 46 },
-        { a: 'pump', x: 135, w: 110, sink: 32, id: 'pump' }, { a: 'crate', x: 245, w: 100, sink: 24 }, { a: 'bit', x: 350, w: 150, sink: 46 } ] },
+      { id: 'sphere', strip: 'middle-hill-right', crest: 1220, span: 2, pathW: 36, via: [[392, 1190], [414, 1240]], items: [
+        { a: 'sphere', x: 510, w: 134, sink: 40 } ] },
+      { id: 'garden', strip: 'near-bank', crest: 1340, span: 2.1, flip: true, pathW: 54, via: [[488, 1325], [516, 1440]],
+        clearing: { copy: 'societal-impact', x: 50, y: 1600, w: 500, h: 620, in: .8, out: .66 }, items: [
+        { a: 'bed', kind: 'soil', x: 109, ground: 1430, w: 163, h: 44 },
+        { a: 'pump', x: 123, w: 111, ground: 1430, id: 'pump' }, { a: 'crate', x: 242, w: 98, ground: 1440 },
+        { a: 'bit', x: 375, w: 146, ground: 1453 } ] },
 
-      { id: 'barn', strip: 'middle-hill-left', crest: 2420, span: 2, pathW: 60, via: [[200, 2470], [270, 2560]], items: [
-        { a: 'barn', x: 465, w: 250, sink: 24 } ] },
-      { id: 'workshop', strip: 'near-bank', crest: 2560, span: 2, pathW: 70, via: [[310, 2650]],
-        clearing: { copy: 'amp', x: 50, y: 2800, w: 500, h: 500, in: .55, out: .7 }, items: [
-        { a: 'bed', kind: 'trodden', x: 300, sink: 58, w: 580, h: 60 },
-        { a: 'bench', x: 130, w: 220, sink: 44, id: 'bench' }, { on: 'bench', a: 'drawers', dx: -58, w: 70 },
-        { on: 'bench', a: 'breadboard', dx: 42, w: 74, sink: 3, id: 'breadboard' }, { a: 'amp', x: 480, w: 140, sink: 60 } ] },
+      { id: 'barn', strip: 'middle-hill-left', crest: 2420, span: 2, pathW: 60, via: [[400, 2380], [474, 2520]], items: [
+        { a: 'barn', x: 158, w: 235, sink: 24 } ] },
+      { id: 'workshop', strip: 'near-bank', crest: 2560, span: 2, pathW: 70, via: [[505, 2640]],
+        clearing: { copy: 'amp', x: 50, y: 2800, w: 500, h: 500, in: .72, out: .4 }, items: [
+        { a: 'bed', kind: 'trodden', x: 217, ground: 2658, w: 395, h: 56 },
+        { a: 'bench', x: 147, w: 208, ground: 2654, id: 'bench' }, { on: 'bench', a: 'drawers', dx: -55, w: 68 },
+        { on: 'bench', a: 'breadboard', dx: 42, w: 74, sink: 3, id: 'breadboard' }, { a: 'amp', x: 334, w: 138, ground: 2665 } ] },
 
-      { id: 'lane', strip: 'middle-hill-right', crest: 3560, span: 2, pathW: 80, via: [[420, 3600], [380, 3690]], items: [
-        { a: 'tetra', x: 120, w: 190, sink: 50 } ] },
-      { id: 'play', strip: 'near-bank', crest: 3700, span: 2.1, flip: true, pathW: 90, via: [[330, 3790], [320, 3960]],
-        clearing: { copy: 'bite', x: 50, y: 4090, w: 500, h: 500, in: .5, out: .4 }, items: [
-        { a: 'desk', x: 455, w: 230, sink: 70, id: 'desk' }, { on: 'desk', a: 'controller', dx: -45, w: 74 },
-        { a: 'bite', x: 190, w: 140, sink: 80 } ] },
+      { id: 'lane', strip: 'middle-hill-right', crest: 3560, span: 2, pathW: 80, via: [[245, 3510], [154, 3660]], items: [
+        { a: 'tetra', x: 435, w: 175, sink: 50 } ] },
+      { id: 'play', strip: 'near-bank', crest: 3700, span: 2.1, flip: true, pathW: 90, via: [[105, 3770], [161, 3900]],
+        clearing: { copy: 'bite', x: 50, y: 3970, w: 500, h: 620, in: .38, out: .48 }, items: [
+        { a: 'bed', kind: 'trodden', x: 380, ground: 3815, w: 395, h: 56 },
+        { a: 'desk', x: 457, w: 216, ground: 3810, id: 'desk' },
+        { on: 'desk', a: 'controller', dx: -52, w: 74, sink: 5 }, { on: 'desk', a: 'printer', dx: 47, w: 65 },
+        { a: 'bite', x: 264, w: 142, ground: 3820 } ] },
 
-      { id: 'fieldBack', strip: 'middle-hill-left', crest: 4820, span: 2, pathW: 94, via: [[300, 4870], [330, 4960]], items: [
-        { a: 'pinwheel', x: 520, w: 56, sink: 14, cls: 'sway slow' } ] },
-      { id: 'field', strip: 'near-bank', crest: 4960, span: 2.1, pathW: 96, via: [[320, 5060]],
-        clearing: { copy: 'ai', x: 50, y: 5180, w: 500, h: 560, in: .55, out: .5 }, items: [
-        { a: 'bed', kind: 'trodden', x: 150, sink: 56, w: 270, h: 56 },
-        { a: 'crate', x: 85, w: 105, sink: 30 }, { a: 'compost', x: 200, w: 95, sink: 34 }, { a: 'printer', x: 505, w: 90, sink: 30 } ] },
+      { id: 'fieldBack', strip: 'middle-hill-left', crest: 4820, span: 2, pathW: 94, via: [[310, 4760], [370, 4870]], items: [
+        { a: 'pinwheel', x: 508, w: 76, sink: 18, cls: 'sway slow' } ] },
+      { id: 'field', strip: 'near-bank', crest: 4960, span: 2.1, pathW: 96, via: [[490, 5010]],
+        clearing: { copy: 'ai', x: 50, y: 5180, w: 500, h: 560, in: .72, out: .5 }, items: [
+        { a: 'bed', kind: 'trodden', x: 200, ground: 5040, w: 364, h: 56 },
+        { a: 'solar', x: 84, w: 105, ground: 5035 }, { a: 'crate', x: 195, w: 107, ground: 5044 },
+        { a: 'compost', x: 313, w: 105, ground: 5038 } ] },
 
       { id: 'galleryStop', strip: 'middle-hill-right', crest: 5840, span: 2, pathW: 98,
-        trail: { kind: 'gallery', x: 300, w: 560, ground: 6520, gap: 110 }, items: [] },
-      { id: 'quiet', strip: 'middle-hill-left', crest: 5940, span: 2, pathW: 100, via: [[260, 5980], [300, 6060]], items: [
-        { a: 'solar', x: 500, w: 80, sink: 22 } ] },
+        trail: { kind: 'gallery', x: 300, w: 560, ground: 6520, gap: 40 }, items: [] },
+      { id: 'quiet', strip: 'middle-hill-left', crest: 5940, span: 2, pathW: 100, via: [[260, 5980], [300, 6060]], items: [] },
       { id: 'info', strip: 'near-bank', crest: 6080, span: 2.1, pathW: 110,
         clearing: { copy: 'details', x: 40, y: 6190, w: 520, h: 1280, in: .5, out: .5 }, items: [] },
 
@@ -187,9 +184,11 @@ const LAYOUTS = {
 };
 
 const svg = document.getElementById('world-art');
+const clouds = document.getElementById('clouds');
+const landscape = document.getElementById('landscape');
 const world = document.querySelector('.world');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let s = 1, depthGroups = [];
+let s = 1, depthGroups = [], lastDepth = null, roofTop = 0, gateTop = 0;
 
 const r1 = n => Math.round(n * 10) / 10;
 const tierGeom = (t, W) => {
@@ -346,9 +345,14 @@ function blob(cx, cy, rx, ry, rand) {
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, j = .88 + rand() * .2; pts.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]); }
   return smooth(pts, true);
 }
+// Align the painted base to the hill without cropping pixels below it (e.g. the steps).
+function heightAboveGround(a, w) {
+  const [, iw, ih, baseline = ih] = ART[a];
+  return w * baseline / iw;
+}
 const img = (a, x, y, w, extra = '') => {
   const [src, iw, ih] = ART[a], h = w * ih / iw;
-  return `<image href="${src}" x="${r1(x - w / 2)}" y="${r1(y - h)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none" ${extra}/>`;
+  return `<image href="${src}" x="${r1(x - w / 2)}" y="${r1(y - heightAboveGround(a, w))}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none" ${extra}/>`;
 };
 
 // Hand-drawn ground detail, in the artwork's own palette and ink.
@@ -381,26 +385,40 @@ function flower(x, y, r, rand) {
 }
 const stone = (x, y, r, rand) => `<ellipse cx="${r1(x)}" cy="${r1(y - r * .45)}" rx="${r1(r)}" ry="${r1(r * (.5 + rand() * .2))}" fill="${rand() < .5 ? '#cfc6ad' : '#b9b092'}" stroke="var(--ink)" stroke-width="${r1(Math.max(1, r * .18))}"/>`;
 
-// Grass growing over an object's base, so it stands in the hill instead of on top of it.
+// Grass at the feet of each painting, in its own coordinates. Keep doors,
+// steps and the space between the gateposts clear.
+const grassAtBase = {
+  watts: [[38,368,21], [70,368,14], [262,368,15], [352,368,19], [378,368,12], [512,368,17], [608,368,20]],
+  barn: [[32,313,30], [77,317,13], [231,320,18], [310,318,28], [340,318,14], [504,318,18], [670,325,28]],
+  tower: [[49,997,66], [312,987,43], [520,999,63]],
+  gate: [[51,322,39], [100,319,19], [386,319,36]],
+  pinwheel: [[178,408,54]],
+  sphere: [[25,365,28], [98,375,13], [253,388,18], [397,393,26]],
+  tetra: [[9,390,29], [69,388,17], [289,389,21], [410,389,31]],
+  solar: [[138,394,45], [287,394,22]],
+  crate: [[45,199,39], [375,189,28]],
+  pump: [[397,336,35]],
+  printer: [[56,318,29], [382,321,32]],
+  compost: [[75,270,38], [354,274,29]],
+  bench: [[40,270,23], [462,270,20]],
+  desk: [[49,230,19], [385,230,22]],
+  bit: [[93,573,43], [332,566,25]],
+  amp: [[97,603,44], [357,599,30]],
+  bite: [[78,544,38], [401,535,26]],
+};
+
 function rootIn(a, x, y, w, rand) {
-  const kind = KIND[a] || 'prop';
-  let out = '';
-  if (kind === 'landmark') {
-    const n = Math.max(4, Math.round(w / 45)), size = Math.min(48, Math.max(16, w * .14));
-    for (let k = 0; k < n; k++) out += tuft(x - w * .46 + w * .92 * k / (n - 1) + (rand() - .5) * 10, y + 4, size * (.75 + rand() * .45), rand);
-  } else if (kind === 'character') {
-    for (const u of [-.34, .32]) out += tuft(x + u * w, y + 4, Math.max(12, w * .15), rand);
-  } else if (kind === 'furniture') {
-    for (const u of [-.42, -.36, .36, .43]) out += tuft(x + u * w, y + 4, Math.max(12, w * .085), rand);
-  } else {
-    for (const u of [-.42, .42]) out += tuft(x + u * w, y + 4, Math.min(34, Math.max(11, w * .2)), rand);
-  }
-  return out;
+  const scale = w / ART[a][1], top = y - heightAboveGround(a, w);
+  return (grassAtBase[a] || []).map(([u, v, size]) =>
+    tuft(x - w / 2 + u * scale, top + v * scale, size * scale, rand)
+  ).join('');
 }
 
 function placeCopy(name, x, y, w) {
   const el = document.querySelector(`[data-copy="${name}"]`);
-  Object.assign(el.style, { left: `${x * s}px`, top: `${y * s}px`, width: `${w * s}px` });
+  // Keep text and carousels centered in their clearings on ultrawide screens.
+  const width = w * (name === 'footer' ? s : Math.min(s, 1.25));
+  Object.assign(el.style, { left: `${x * s + (w * s - width) / 2}px`, top: `${y * s}px`, width: `${width}px` });
   return el.offsetHeight / s;
 }
 
@@ -426,15 +444,38 @@ function placeSign(sign, sh, W, minTop = 0) {
   return { ix, iy, iw, ih, ground: footing, box: [ix, iy, ix + iw, footing] };
 }
 
+// The phone and desktop paths have different lengths. Keep the same section
+// under the header when a rotation changes the width of the illustration.
+const stops = [...world.querySelectorAll('main > [id], #schedule, #faq')];
+let previousWidth = 0, positions = [];
 function render() {
   const vw = document.documentElement.clientWidth;
   if (!vw) return;
+  let anchor;
+  if (previousWidth && previousWidth !== vw && scrollY > 0) {
+    const distances = positions.map(top => top - scrollY);
+    const index = distances.reduce((best, d, i) => Math.abs(d) < Math.abs(distances[best]) ? i : best, 0);
+    anchor = { index, distance: distances[index] };
+  }
   // Match the CSS breakpoint even when a browser's scrollbar reduces clientWidth.
   const L = matchMedia('(min-width: 760px)').matches ? LAYOUTS.wide : LAYOUTS.tall, W = L.W;
   s = vw / W;
   world.classList.add('is-laid-out');
-  const heroHeight = placeCopy('hero', L.hero.x, L.hero.y, L.hero.w);
-  const skyExtra = layoutSkyAnnouncements({ width: vw, scale: s, heroBottom: L.hero.y + heroHeight, wide: W > 1000 });
+  const hero = document.querySelector('.hero-copy');
+  const heroBottom = (hero.offsetTop + hero.offsetHeight) / s;
+  const ridge = L.tiers.find(t => t.id === 'ridge');
+  const school = ridge.items.find(it => it.a === 'watts');
+  const roof = footprintY(school, ridge, W) - heightAboveGround(school.a, school.w);
+  const flightBottom = layoutSkyAnnouncements({ width: vw, scale: s, heroBottom, wide: L === LAYOUTS.wide });
+  // Fit the roof below the banner and keep the dip in the ridge below both ends of the logo rows.
+  let skyExtra = flightBottom - roof;
+  if (L === LAYOUTS.wide) {
+    const sponsors = hero.querySelector('.hero-sponsors');
+    const left = (hero.offsetLeft + sponsors.offsetLeft) / s;
+    const right = left + sponsors.offsetWidth / s;
+    const horizon = Math.min(crestY(ridge, left, W), crestY(ridge, right, W));
+    skyExtra = Math.max(skyExtra, heroBottom + 16 / s - horizon);
+  }
 
   // Walk downhill: place each clearing's real copy, and move everything after it to keep the gap.
   let shift = skyExtra, seed = 0, lastClearingBottom = 0;
@@ -463,13 +504,18 @@ function render() {
       if (t.signpost) {
         const el = document.querySelector('[data-track-signpost]');
         const { x, w } = t.signpost;
-        const top = W > 1000 ? T.trailBoard.iy + 80 : stopBottom + 50;
-        Object.assign(el.style, { left: `${(x - w / 2) * s}px`, top: `${top * s}px`, width: `${w * s}px` });
-        const bottom = top + el.offsetHeight / s;
-        T.boxes.push([x - w / 2 - 12, top, x + w / 2 + 12, bottom + 12]);
+        const width = Math.min(w, 600 / s);
+        el.style.width = `${width * s}px`;
+        const height = el.offsetHeight / s;
+        const top = W > 1000 ? Math.max(T.trailBoard.iy + 80, stopBottom - height) : stopBottom + 50;
+        Object.assign(el.style, { left: `${(x - width / 2) * s}px`, top: `${top * s}px` });
+        const bottom = top + height;
+        T.boxes.push([x - width / 2 - 12, top, x + width / 2 + 12, bottom + 12]);
         stopBottom = Math.max(stopBottom, bottom);
       }
-      route.push([W * .15, T.trailBoard.ground + 25]);
+      // On narrow screens, thread the trail between the legs and past the track sign.
+      const exit = L === LAYOUTS.tall ? (t.signpost ? .73 : .34) : .15;
+      route.push([W * exit, T.trailBoard.ground + 25]);
       // New stops add actual world space; all later terrain, objects and copy move together.
       shift += T.trailBoard.ih + t.trail.gap + Math.max(0, stopBottom - requestedGround);
       lastClearingBottom = stopBottom;
@@ -501,24 +547,31 @@ function render() {
   const trailShape = ribbon(routeWalk, widths[0][1], hash('trail' + W) % 97, .065);
   const trailPaint = earthLayers('trail-footprint', true);
 
-  let defs = `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7D3E8"/><stop offset="1" stop-color="#EDF3E8"/></linearGradient>`;
-  defs += `<pattern id="trail-earth" patternUnits="userSpaceOnUse" width="480" height="480"><image href="${H_}terrain/trail-earth-gouache.webp" width="480" height="480" preserveAspectRatio="none"/></pattern>`;
+  let defs = `<pattern id="trail-earth" patternUnits="userSpaceOnUse" width="480" height="480"><image href="${H_}terrain/trail-earth-gouache.webp" width="480" height="480" preserveAspectRatio="none"/></pattern>`;
   defs += `<path id="trail-footprint" d="${trailShape}"/>`;
-  // Every hill uses the same exact trail cutout. Its painted crest (including the
-  // baked-in grass tufts and brown contour) cannot cross the walking surface.
-  // A vector exclusion clip preserves the original scenery/terrain painter order.
-  defs += `<clipPath id="terrain-off-trail" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M${-W},0H${W * 2}V${r1(H)}H${-W}Z ${trailShape}"/></clipPath>`;
-  let body = `<rect width="${W}" height="${L.sky + skyExtra}" fill="url(#sky)"/>`;
-  body += `<g data-depth=".35">${L.clouds.map(([a, x, y, w], i) => `<g class="drift" style="animation-delay:${-i * 5}s">${img(a, x, y + w * ART[a][2] / ART[a][1], w)}</g>`).join('')}</g>`;
-  // An opaque, unbroken surface underneath the terrain cutouts. Later hill
-  // layers reveal this same surface instead of an earlier hill's grass or cap.
-  body += `<g data-continuous-trail>${trailPaint.rim}${trailPaint.centre}</g>`;
-
+  let terrainLayers = '', shoulders = '', foreground = '';
+  // Keep the cloud artwork and drift running while the terrain below is redrawn.
+  // On narrow screens the cloud bank follows the skyline below the countdown.
+  clouds.setAttribute('transform', `translate(0 ${L === LAYOUTS.tall ? skyExtra : 0})`);
+  if (clouds.dataset.width !== String(W)) {
+    clouds.dataset.width = W;
+    clouds.innerHTML = L.clouds.map(([a, x, y, w], i) => {
+      const from = (x < W / 2 ? -w / 2 : W + w / 2) - x;
+      return `<g class="cloud-entry" style="--from:${from}px;--lag:${i * 115}ms">
+        <g class="drift" style="animation-delay:${-i * 5}s">${img(a, x, y + w * ART[a][2] / ART[a][1], w)}</g>
+      </g>`;
+    }).join('');
+    Promise.allSettled([...clouds.querySelectorAll('image')].map(image => image.decode?.()))
+      .then(() => clouds.classList.add('has-arrived'));
+  }
+  // Paint the path once, between the hills and the foreground. Repeating a page-length
+  // vector clip and three copies of the path on each hill made new scroll tiles expensive.
   // Each tier's solid ground only needs to reach the first nearer tier's solid ground, which hides
   // everything below it. Stopping there keeps the lower world from being painted many layers deep.
   // (Depth tiers only ever shift down, further under that cover.)
   const solidTop = tiers.map(t => groundTop(t) - 2);
-  const coverAt = tiers.map((t, ti) => Math.min(H, ...tiers.slice(ti + 1).map((u, k) => u.depth ? H : solidTop[ti + 1 + k] + 8)));
+  // Extend the grass behind the next hill so its entrance never exposes a gap.
+  const coverAt = tiers.map((t, ti) => Math.min(H, ...tiers.slice(ti + 1).map((u, k) => u.depth ? H : solidTop[ti + 1 + k] + riseDistance(u) + 8)));
   const homes = {};
   tiers.forEach((t, ti) => {
     const g = tierGeom(t, W), next = tiers[ti + 1], rand = rng(hash(t.id + W));
@@ -528,11 +581,24 @@ function render() {
     defs += `<pattern id="gp-${t.id}" patternUnits="userSpaceOnUse" x="${r1(g.left)}" y="${r1(gy)}" width="${r1(g.tw)}" height="${r1(tileH)}"${t.flip ? ` patternTransform="translate(${r1(2 * g.left + g.tw)} 0) scale(-1 1)"` : ''}><image href="${STRIP.ground(t.strip)}" width="${r1(g.tw)}" height="${r1(tileH)}" preserveAspectRatio="none"/></pattern>`;
     const ground = `<rect x="${r1(g.left)}" y="${r1(gy)}" width="${r1(g.tw)}" height="${r1(bottom - gy)}" fill="${STRIP.base[t.strip]}"/><rect x="${r1(g.left)}" y="${r1(gy)}" width="${r1(g.tw)}" height="${r1(bottom - gy)}" fill="url(#gp-${t.id})"/>`;
 
-    // Clearing and verge detail still belongs to its hill, but every tier paints
-    // the identical full trail silhouette, with no separately rounded segment caps.
-    let ink = '', rim = '', centre = '', detail = '';
+    // Reuse the meadow brushwork at a smaller scale across the far ridge.
+    // Start just inside the painted outline and move the texture with the ridge.
+    const traceCrest = inset => {
+      const points = Array.from({ length: 49 }, (_, i) => {
+        const x = g.left + g.tw * i / 48;
+        return [x, crestY(t, x, W) + inset];
+      });
+      return `${smooth(points)}V${r1(bottom)}H${r1(g.left)}Z`;
+    };
+    let wash = '';
+    if (t.id === 'ridge') {
+      const w = W * 1.04, h = g.tw * .067;
+      defs += `<pattern id="ridge-grass" patternUnits="userSpaceOnUse" x="${r1(-W * .02)}" y="${r1(t.crest - 15)}" width="${r1(w)}" height="${r1(h)}"><image href="${STRIP.ground('middle-hill-left')}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none"/></pattern>`;
+      wash = `<path d="${traceCrest(g.tw * .003)}" fill="url(#ridge-grass)" opacity=".38"/>` + ridgeHighlights(t, next, W);
+    }
+
+    let clearing = '', detail = '';
     if (t.pathW) {
-      ink += trailPaint.ink; rim += trailPaint.rim; centre += trailPaint.centre;
       const trand = rng(hash(t.id + 'trail' + W));
       runsIn(routeWalk, g.y - t.pathW, bottom + t.pathW).forEach(run => {
         detail += trailDetail(run, t.pathW, trand, offClearings).detail;
@@ -540,7 +606,9 @@ function render() {
     }
     if (t.clear) {
       const ground = earthLayers(clearingShape(t.clear, t.seed));
-      ink += ground.ink; rim += ground.rim; centre += ground.centre;
+      // All edges go under both surfaces, so no outline crosses a trail junction.
+      shoulders += `<g clip-path="url(#c-${t.id})">${ground.ink}</g>`;
+      clearing = ground.rim + ground.centre;
       const [x0, y0, x1, y1] = t.clear;
       // Stay outside the padded copy box, leaving readable, quiet ground behind text.
       for (const x of [x0 - 12, x1 + 12]) {
@@ -552,33 +620,46 @@ function render() {
 
     let items = '';
     for (const it of t.items) items += item(it, t, W, homes, rand);
-    if (t.board) items += board(t.board, rand);
-    if (t.trailBoard) items += trailBoard(t.trailBoard, rand);
+    // The painted signs stay registered with their HTML text and controls.
+    const signs = t.board ? board(t.board, rand) : t.trailBoard ? trailBoard(t.trailBoard, rand) : '';
     // Clip the marks to the tier's crest line, traced from its profile. A vector clip, not an alpha
     // mask: masks make browsers (Safari above all) paint an offscreen bitmap of the whole band.
     let marks = '';
-    if (ink) {
-      const crestLine = Array.from({ length: 49 }, (_, i) => { const x = g.left + g.tw * i / 48; return [x, crestY(t, x, W) - 3]; });
-      defs += `<clipPath id="c-${t.id}"><path d="${smooth(crestLine)}L${r1(g.left + g.tw)},${r1(bottom)}L${r1(g.left)},${r1(bottom)}Z"/></clipPath>`;
-      marks = `<g data-ground-marks="${t.id}" clip-path="url(#c-${t.id})">${ink}${rim}${centre}${detail}</g>`;
+    if (clearing || detail) {
+      defs += `<clipPath id="c-${t.id}"><path d="${traceCrest(-3)}"/></clipPath>`;
+      marks = `<g data-ground-marks="${t.id}" clip-path="url(#c-${t.id})">${clearing}${detail}</g>`;
     }
-    const terrain = `<g data-terrain="${t.id}"${t.depth ? '' : ' clip-path="url(#terrain-off-trail)"'}>${ground}${edge}</g>`;
-    body += `<g data-depth="${t.depth || 0}">${terrain}${marks}${scatter(t, next, W, H, routePts, rand)}${items}</g>`;
+    const terrain = `<g data-terrain="${t.id}" data-rise="${t.id}">${ground}${edge}${wash}</g>`;
+    const scenery = `<g data-rise="${t.id}">${scatter(t, next, W, H, routePts, rand)}${items}</g>`;
+    // Keep the school and clouds behind the gate. Lower props sit on top of the shared path.
+    terrainLayers += `<g data-hill="${t.id}" data-depth="${t.depth || 0}">${terrain}${t.depth ? scenery : ''}</g>`;
+    if (!t.depth) foreground += marks + scenery + signs;
   });
 
   svg.setAttribute('viewBox', `0 0 ${W} ${r1(H)}`);
   svg.setAttribute('width', vw);
   svg.setAttribute('height', Math.ceil(H * s));
-  svg.innerHTML = `<defs>${defs}</defs>${body}`;
+  const trail = `<g data-continuous-trail>${shoulders}${trailPaint.ink}${trailPaint.rim}${trailPaint.centre}</g>`;
+  landscape.innerHTML = `<defs>${defs}</defs>${terrainLayers}${trail}${foreground}`;
   world.style.height = `${Math.ceil(H * s)}px`;
+  previousWidth = vw;
+  positions = stops.map(el => el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop));
+  if (anchor) scrollTo({ top: positions[anchor.index] - anchor.distance, behavior: 'instant' });
   depthGroups = [...svg.querySelectorAll('[data-depth]')].filter(g => +g.dataset.depth);
+  // Start when the school enters the viewport, even in landscape on a phone.
+  // Spread the available travel across the visible hillside, down to the gate.
+  roofTop = (roof + skyExtra) * s;
+  gateTop = tiers.find(t => t.id === 'gate').crest * s;
+  lastDepth = null;
+  prepareEntrances(tiers, W);
   updateDepth();
 }
 
 // Grounded painted stops: cast shadow, whole artwork, then tufts over the post feet.
 function trailBoard({ kind, art, extra, naturalHeight, ix, iy, iw, ih, ground }, rand) {
   const feet = art.feet.map(u => ix + iw * u);
-  const shadows = feet.map(x => `<ellipse cx="${r1(x)}" cy="${r1(ground - 1)}" rx="${r1(iw * .09)}" ry="${r1(iw * .018)}" fill="#22331a" opacity=".23"/>`).join('');
+  const postWidth = iw * (kind === 'theme' ? .12 : .094);
+  const shadows = feet.map(x => postShadow(x, ground - iw * .007, postWidth)).join('');
   const grass = feet.map(x => tuft(x - iw * .025, ground + 3, iw * .04, rand) + tuft(x + iw * .025, ground + 4, iw * .035, rand)).join('');
   let painting = `<image href="${art.src}" x="${r1(ix)}" y="${r1(iy)}" width="${r1(iw)}" height="${r1(ih)}"/>`;
   if (extra > 0) {
@@ -588,6 +669,28 @@ function trailBoard({ kind, art, extra, naturalHeight, ix, iy, iw, ih, ground },
     painting = [0, 1, 2].map(i => `<svg x="${r1(ix)}" y="${r1(iy + dest[i])}" width="${r1(iw)}" height="${r1(dest[i + 1] - dest[i] + .1)}" viewBox="0 ${source[i]} ${art.width} ${source[i + 1] - source[i]}" preserveAspectRatio="none" overflow="hidden"><image href="${art.src}" width="${art.width}" height="${art.height}"/></svg>`).join('');
   }
   return `<g data-trail-art="${kind}">${shadows}${painting}${grass}</g>`;
+}
+
+// Small groups of sunlit strokes follow the local slope. Keep them inside
+// the visible band, using their own seed so a redraw never moves the grass.
+function ridgeHighlights(t, next, W) {
+  const rand = rng(hash('ridge-light' + W));
+  let d = '';
+  for (let x = 28; x < W; x += 55 + rand() * 72) {
+    const top = crestY(t, x, W), depth = crestY(next, x, W) - top;
+    if (depth < 32) continue;
+    const y = top + 17 + (depth - 28) * rand();
+    const slope = (crestY(t, x + 20, W) - top) / 20;
+    const count = 2 + Math.floor(rand() * 3);
+    for (let i = 0; i < count; i++) {
+      const u = (rand() - .5) * 42, v = u * slope + (rand() - .5) * 12;
+      const w = 7 + rand() * 26, h = 2 + rand() * 4, rise = w * slope - 2;
+      d += `M${r1(x + u)} ${r1(y + v)}`
+        + `q${r1(w * .4)} ${r1(-h + rise * .4)} ${r1(w)} ${r1(rise)}`
+        + `q${r1(-w * .6)} ${r1(h - rise * .6)} ${r1(-w)} ${r1(-rise)}Z`;
+    }
+  }
+  return `<path d="${d}" fill="#f8ef91" opacity=".45"/>`;
 }
 
 // Wildflowers, tufts and stones across the open ground of a tier, kept off the path, the
@@ -615,24 +718,28 @@ function scatter(t, next, W, H, routePts, rand) {
   return out;
 }
 
+// Stand each landmark on the lowest ground across its footprint.
+function footprintY(it, tier, W) {
+  return Math.max(...[-.46, -.23, 0, .23, .46].map(u => crestY(tier, it.x + u * it.w, W))) + it.sink;
+}
+
 function item(it, t, W, homes, rand) {
   if (it.a === 'plant') return plant(it.x, it.top + t.sh, it.h, it.flip);
   let x, y;
   if (it.on) { const h = homes[it.on]; x = h.x + it.dx; y = h.top + h.h * SURFACE[h.a] + (it.sink || 0); }
   else if (it.ground != null) { x = it.x; y = it.ground + t.sh; }
-  // On a crest, stand on the lowest ground under the footprint, so no corner hangs over a downslope.
-  else { x = it.x; y = Math.max(...[-.46, -.23, 0, .23, .46].map(u => crestY(t, x + u * it.w, W))) + it.sink; }
+  else { x = it.x; y = footprintY(it, t, W); }
   if (it.a === 'bed') {
     t.boxes.push([x - it.w / 2, y - it.h / 2, x + it.w / 2, y + it.h / 2]);
     if (it.kind === 'trodden') return `<path d="${blob(x, y, it.w / 2, it.h / 2, rand)}" fill="#c9d98f" opacity=".42"/>`;
     const furrows = [-1, 0, 1].map(f => `M${r1(x - it.w * .32)},${r1(y + f * it.h * .2)}Q${r1(x)},${r1(y + f * it.h * .2 - it.h * .1)} ${r1(x + it.w * .32)},${r1(y + f * it.h * .2)}`).join('');
     return `<path d="${blob(x, y, it.w / 2, it.h / 2, rand)}" fill="#b98a5e" stroke="var(--ink)" stroke-width="3"/><path d="${furrows}" fill="none" stroke="#956640" stroke-width="3" stroke-linecap="round"/>`;
   }
-  const [, iw, ih] = ART[it.a], h = it.w * ih / iw;
+  const h = heightAboveGround(it.a, it.w);
   if (it.id) homes[it.id] = { a: it.a, x, y, w: it.w, h, top: y - h };
   if (!it.on) t.boxes.push([x - it.w / 2, y - h, x + it.w / 2, y + 6]);
   // Contact shadow on the owning ground (or tabletop), then grass grown over the base.
-  const shadow = it.on ? `<ellipse cx="${r1(x)}" cy="${r1(y - 1)}" rx="${r1(it.w * .48)}" ry="${r1(Math.max(3, it.w * .05))}" fill="#5a3a1c" opacity=".28"/>` : `<ellipse cx="${r1(x)}" cy="${r1(y - 2)}" rx="${r1(it.w * .52)}" ry="${r1(Math.max(5, it.w * .07))}" fill="#22331a" opacity=".2"/><ellipse cx="${r1(x)}" cy="${r1(y - 2)}" rx="${r1(it.w * .34)}" ry="${r1(Math.max(3, it.w * .035))}" fill="#22331a" opacity=".22"/>`;
+  const shadow = itemShadow(it.a, ART[it.a], x, y, it.w, !!it.on);
   const roots = it.on ? '' : rootIn(it.a, x, y, it.w, rand);
   let out = `${shadow}<g${it.cls ? ` class="${it.cls}"` : ''}>${img(it.a, x, y, it.w)}</g>`;
   if (it.id === 'pump') out += seedling(x - it.w / 2 + it.w * .07, y + 2, it.w * .44, h);
@@ -648,13 +755,13 @@ function item(it, t, W, homes, rand) {
 function board({ ix, iy, iw, ih, ground }, rand) {
   const postX = [.13, .85].map(u => ix + u * iw), pw = Math.max(24, iw * .055);
   const beam = (x, y, w, h, extra = '') => `<image href="${BILLBOARD.post[0]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none" ${extra}/>`;
-  const cast = `<ellipse cx="${r1(ix + iw * .55)}" cy="${r1(ground + 10)}" rx="${r1(iw * .48)}" ry="18" fill="#22331a" opacity=".12"/>`;
+  const cast = `<path transform="translate(${ix} ${ground}) scale(${iw / 1000} 1)" d="M82 0L165 -12L960 -7L1030 13L881 27L142 18Z" fill="#22331a" opacity=".12"/>`;
   const braces = postX.map(px => {
     const bx = px + pw * 1.65, by = ground - 10, tx = px + pw * .15, ty = iy + ih * .68;
     const len = Math.hypot(tx - bx, by - ty), angle = Math.atan2(tx - bx, by - ty) * 180 / Math.PI;
-    return `<ellipse cx="${r1(bx)}" cy="${r1(by + 2)}" rx="${r1(pw * .8)}" ry="6" fill="#22331a" opacity=".18"/><g data-billboard-brace="" opacity=".9" transform="rotate(${r1(angle)} ${r1(bx)} ${r1(by)})">${beam(bx - pw * .36, by - len, pw * .72, len)}</g>`;
+    return postShadow(bx, by, pw * .72) + `<g data-billboard-brace="" opacity=".9" transform="rotate(${r1(angle)} ${r1(bx)} ${r1(by)})">${beam(bx - pw * .36, by - len, pw * .72, len)}</g>`;
   }).join('');
-  const posts = postX.map(px => `<ellipse cx="${r1(px + 3)}" cy="${r1(ground + 2)}" rx="${r1(pw * 1.2)}" ry="8" fill="#22331a" opacity=".3"/>` + beam(px - pw / 2, iy + ih * .35, pw, ground - iy - ih * .35 + 3, 'data-billboard-post=""')).join('');
+  const posts = postX.map(px => postShadow(px, ground + 2, pw) + beam(px - pw / 2, iy + ih * .35, pw, ground - iy - ih * .35 + 3, 'data-billboard-post=""')).join('');
   const lipShade = postX.map(px => `<path d="M${r1(px - pw / 2)} ${r1(iy + ih - 2)}h${r1(pw)}v13h${r1(-pw)}Z" fill="#652713" opacity=".2"/>`).join('');
   // Nine-slice the painted frame: grow the logo area without making the top timber
   // comically thick on phones. Corners keep their original proportions.
@@ -674,6 +781,7 @@ function board({ ix, iy, iw, ih, ground }, rand) {
 function seedling(x, groundY, w, pumpH) {
   const k = w / 160, top = groundY - 150 * k, nozzleY = groundY - pumpH * .72;
   return `<g id="seedling" transform="translate(${r1(x - 80 * k)} ${r1(top)}) scale(${r1(k * 100) / 100})">
+    <path fill="#5a3a1c" opacity=".28" d="M34 147Q92 135 147 144L152 151Q93 166 37 153Z"/>
     <g class="sprout"><image href="${P}sensor-stem.svg" x="62" y="-90" width="30" height="160"/>
       <image href="${P}sensor-leaf-left.svg" x="-8" y="-118" width="80" height="88"/><image href="${P}sensor-leaf-right.svg" x="76" y="-122" width="80" height="88"/></g>
     <image href="${P}sensor-pot.svg" x="0" y="0" width="160" height="160"/>
@@ -686,26 +794,133 @@ function plant(x, y, h, flip) {
   const k = h / 720, w = 280 * k;
   const leaf = (a, tx, ty, size, rot) => `<g class="sway" style="animation-delay:${-rot / 20}s"><image href="${ART[a][0]}" x="${r1(x + tx * k - size * .5)}" y="${r1(y + ty * k - size * 1.29)}" width="${r1(size)}" height="${r1(size * 1.33)}" transform="rotate(${rot} ${r1(x + tx * k)} ${r1(y + ty * k)})"/></g>`;
   const mirror = flip ? ` transform="translate(${r1(2 * x + w)} 0) scale(-1 1)"` : '';
-  return `<g${mirror}><g class="sway slow"><image href="${ART.stem[0]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>
+  return `<g${mirror}>${postShadow(x + 130 * k, y + h, 36 * k)}<g class="sway slow"><image href="${ART.stem[0]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>
     ${leaf('leafA', 176, 64, 264 * k, 8)}${leaf('leafB', 244, 245, 220 * k, 62)}${leaf('leafA', 45, 420, 211 * k, -58)}</g></g>`;
 }
 
-// Depth: distant tiers lag native scroll a little, so the far ridge sinks behind nearer hills as you descend.
-let ticking = false;
+// Each hill rises once. Keep start times across SVG rebuilds while fonts, photos
+// and the FAQ change the layout, so a redraw never restarts the choreography.
+const opening = ['ridge', 'meadow', 'gate'];
+let preparingLandscape = document.documentElement.classList.contains('arriving') && !reduceMotion.matches;
+if (preparingLandscape) {
+  // Decode only the skyline, independent of the gallery and the rest of the trail.
+  // These detached images survive a redraw while the fonts are settling.
+  const skyline = [STRIP.ground('middle-hill-left'), ART.watts[0], ART.tower[0], ART.gate[0], ART.pinwheel[0],
+    ...LAYOUTS.wide.tiers.slice(0, 3).map(t => STRIP.edge(t.strip))];
+  const decoded = skyline.map(src => {
+    const image = new Image();
+    image.src = src;
+    return image.decode();
+  });
+  landscape.classList.add('preparing');
+  Promise.race([Promise.allSettled(decoded), new Promise(resolve => setTimeout(resolve, 900))]).then(() => {
+    preparingLandscape = false;
+    landscape.classList.remove('preparing');
+    updateDepth();
+  });
+}
+const started = new Map();
+const activeEntrances = new Set();
+function enterHill(target, frames, options) {
+  const animation = target.animate(frames, options);
+  activeEntrances.add(animation);
+  animation.onfinish = animation.oncancel = () => activeEntrances.delete(animation);
+}
+let waiting = [];
+function riseDistance(tier) {
+  const index = opening.indexOf(tier.id);
+  return index < 0 ? Math.min(40, 28 / s) : Math.min(560, innerHeight * .7 / s);
+}
+
+function prepareEntrances(tiers, W) {
+  activeEntrances.clear();
+  waiting = [];
+  if (motionOff() || !svg.animate) return;
+  tiers.forEach(tier => {
+    const first = opening.indexOf(tier.id);
+    // A building can enter well before the grass it stands on.
+    const crest = Array.from({ length: 25 }, (_, n) => crestY(tier, W * n / 24, W));
+    const top = Math.min(...crest, ...tier.boxes.map(box => box[1]));
+    waiting.push({
+      id: tier.id, top: top * s, depth: tier.depth || 0, distance: riseDistance(tier),
+      duration: first < 0 ? 320 : 1350, delay: first < 0 ? 0 : 420 + first * 240,
+      layers: landscape.querySelectorAll(`[data-rise="${tier.id}"]`),
+    });
+  });
+}
+
+function revealHills(parallax, fastScroll) {
+  if (!waiting.length) return;
+  const now = document.timeline.currentTime ?? performance.now();
+  const bottom = scrollY + innerHeight;
+  waiting = waiting.filter(hill => {
+    const { id, distance, duration, delay, layers } = hill;
+    if (preparingLandscape && opening.includes(id)) return true;
+    if (!started.has(id)) {
+      const top = hill.top + parallax * hill.depth;
+      // Start the skyline together so scrolling never triggers a second entrance.
+      if (!opening.includes(id) && top > bottom + 48) return true;
+      // Jump links should land on a finished scene, even if they skip several hills.
+      const scrolled = scrollY > 0;
+      const skip = fastScroll || (scrolled && (opening.includes(id) || top < scrollY + innerHeight * .45));
+      started.set(id, skip ? -Infinity : now - (scrolled ? delay : 0));
+    }
+    const elapsed = now - started.get(id);
+    if (elapsed < duration + delay) {
+      if (id === 'gate') {
+        // Reveal the fixed path as the gate settles over its starting point.
+        for (const path of landscape.querySelectorAll('[data-continuous-trail], [data-ground-marks="gate"]')) {
+          enterHill(path, [{ opacity: 0 }, { opacity: 1 }], {
+            duration: 440, delay: delay + 470 - elapsed, fill: 'backwards',
+          });
+        }
+      }
+      for (const layer of layers) {
+        enterHill(layer, [
+          { transform: `translateY(${distance}px)` },
+          { transform: 'translateY(0)' },
+        ], { duration, delay: delay - elapsed, easing: 'cubic-bezier(.22,.65,.25,1)', fill: 'backwards' });
+      }
+    }
+    return false;
+  });
+}
+
+// Limit parallax in artwork units so the foreground cannot swallow the skyline on tall screens.
+let lastScroll = 0, lastScrollTime = 0;
 function updateDepth() {
-  ticking = false;
-  const y = motionOff() ? 0 : Math.min(scrollY, innerHeight * 1.2) / s;
-  for (const g of depthGroups) g.setAttribute('transform', `translate(0 ${r1(y * g.dataset.depth)})`);
-  header.classList.toggle('is-scrolled', scrollY > 24);
+  const offset = scrollY;
+  const start = Math.max(0, roofTop - innerHeight);
+  const progress = motionOff() ? 0 : Math.max(0, Math.min(1, (offset - start) / Math.max(1, gateTop - start)));
+  const y = 350 * progress * (2 - progress);
+  // Once the gate has passed, ordinary scrolling should leave the SVG untouched.
+  if (y !== lastDepth) {
+    for (const g of depthGroups) g.setAttribute('transform', `translate(0 ${r1(y * g.dataset.depth)})`);
+    lastDepth = y;
+  }
+  const now = performance.now();
+  // Account for different refresh rates. A fast swipe should carry the scene along
+  // even if the visitor starts scrolling in the middle of the intro.
+  const fastScroll = Math.abs(offset - lastScroll) > 1.5 * Math.max(8, Math.min(32, now - lastScrollTime));
+  if (fastScroll && activeEntrances.size) {
+    for (const animation of activeEntrances) animation.updatePlaybackRate(12);
+    activeEntrances.clear();
+  }
+  revealHills(y * s, fastScroll);
+  if ((offset > 24) !== (lastScroll > 24)) header.classList.toggle('is-scrolled', offset > 24);
+  if (offset !== lastScroll) lastScrollTime = now;
+  lastScroll = offset;
 }
 const header = document.querySelector('.site-header');
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateDepth); } }, { passive: true });
+addEventListener('scroll', updateDepth, { passive: true });
 
 // Ambient loops and depth stop when the OS asks for reduced motion.
 const motionOff = () => reduceMotion.matches;
-function syncMotion() {
+function syncMotion(event) {
   document.documentElement.classList.toggle('motion-paused', motionOff());
-  updateDepth();
+  // Rebuilding drops the old animations and respects the new preference immediately.
+  if (event) safeRender();
+  else updateDepth();
 }
 reduceMotion.addEventListener('change', syncMotion);
 
@@ -717,12 +932,17 @@ function safeRender() {
     console.error('Hillside unavailable:', error);
     world.classList.remove('is-laid-out');
     world.style.height = '';
-    svg.replaceChildren();
+    landscape.replaceChildren();
     document.querySelectorAll('[data-copy]').forEach(el => el.removeAttribute('style'));
   }
 }
 const relayout = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(safeRender); };
-addEventListener('resize', relayout);
+addEventListener('resize', () => {
+  // On phones the browser bars change the viewport height during a swipe.
+  // Only the parallax range depends on that height once the narrow scene is laid out.
+  if (previousWidth === document.documentElement.clientWidth && matchMedia('(max-width: 759px)').matches) updateDepth();
+  else relayout();
+});
 document.addEventListener('trail-board-content-change', relayout);
 const heights = new Map();
 const watch = new ResizeObserver(entries => {
