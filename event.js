@@ -177,5 +177,32 @@ async function applyConfig() {
   }
 }
 
+// Start each group on the same timeline, or when its own artwork is ready if
+// that takes longer. A slow sponsor image never holds up the rest of the page.
+function introduceHomepage(configReady) {
+  if (!document.documentElement.classList.contains('arriving')) return;
+  const after = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const fonts = Promise.race([after(350), Promise.allSettled([
+    document.fonts.load('600 20px Caveat'), document.fonts.load('500 17px Nunito'),
+  ])]);
+  const config = Promise.race([configReady, after(550)]);
+  const logo = $('.hero-logo').decode();
+  const titleReady = Promise.race([Promise.allSettled([fonts, logo]), after(500)]);
+  function enter(selector, delay, ...resources) {
+    const el = $(selector);
+    Promise.allSettled([titleReady.then(() => after(delay)), ...resources]).then(() => el.classList.add('has-arrived'));
+  }
+  enter('.site-header', 0, fonts, config, logo);
+  enter('.hero-copy .eyebrow', 200, fonts);
+  enter('.hero-logo', 420, logo);
+  enter('.hero-line', 890, fonts);
+  enter('.event-timing', 1340, fonts);
+  enter('.hero-eligibility', 1450, fonts);
+  enter('.hero-actions', 1630, fonts, config);
+  enter('.hero-sponsors', 1840, ...$$('.hero-sponsors img').map(img => img.decode()));
+  enter('.sky-flight', 1390, fonts, ...$$('.sky-flight img').map(img => img.decode()));
+}
+
 configurePhotoGroups();
-applyConfig().catch(error => console.error(error.message));
+const configReady = applyConfig().catch(error => console.error(error.message));
+introduceHomepage(configReady);

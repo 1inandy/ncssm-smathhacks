@@ -3,75 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F4EA">
+  <meta name="theme-color" content="#A7D3E8">
+  <style>
+    /* Paint the same sky before stylesheets, modules and artwork arrive. */
+    html{--sky-height:max(1100px,76.39vw);background:#A7D3E8 linear-gradient(#A7D3E8,#EDF3E8 var(--sky-height))}
+    @media(max-width:899px){html{--sky-height:calc(900px + 100vw)}}
+    html body,body .world{background:transparent}
+    .sky-pending .world:not(.is-laid-out) .sky-flight{visibility:hidden}
+  </style>
+  <script>
+    // Reserve the collapsed mobile header. Restore the plain links if navigation fails.
+    document.documentElement.classList.add('navigation-ready', 'sky-pending');
+    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('arriving');
+      // Leave the page usable even if a module or image fails to load.
+      const finish = () => document.documentElement.classList.remove('arriving');
+      setTimeout(finish, 5000);
+      addEventListener('focusin', finish, { once: true });
+    }
+    addEventListener('load', () => {
+      document.documentElement.classList.remove('sky-pending');
+      if (document.querySelector('.menu-toggle')?.hidden) document.documentElement.classList.remove('navigation-ready');
+    }, { once: true });
+  </script>
   <meta name="description" content="SMathHacks 2027: Bits & Bites. 36 Hours. 300+ Hackers. Infinite Creativity.">
   <title>SMathHacks 2027 | Bits & Bites</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/smathhacks-full-color.svg">
-  <script>
-    // Show the loading screen on the first visit of a session only; a failsafe never lets it trap the page.
-    // When it shows, land at the top of the hillside (not a restored scroll position) unless a #section was asked for.
-    try {
-      if (!sessionStorage.getItem('smh-loaded')) {
-        document.documentElement.classList.add('is-loading');
-        if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
-      }
-    } catch (e) {}
-    setTimeout(function () { var r = document.documentElement; if (r.classList.contains('is-loading')) { r.classList.remove('is-loading'); var l = document.querySelector('.site-loader'); if (l) l.remove(); } }, 16000);
-  </script>
-  <link rel="preload" as="image" href="assets/hillside/bit-master.webp">
-  <link rel="preload" as="image" href="assets/hillside/amp-master.webp">
-  <link rel="preload" as="image" href="assets/hillside/bite-master.webp">
+  <link rel="stylesheet" href="carousel.css?v=framed">
+  <link rel="stylesheet" href="hillside.css?v=scroll">
+  <link rel="stylesheet" href="sky-announcements.css?v=skyline">
+  <link rel="stylesheet" href="trail-boards.css?v=portrait">
+  <link rel="stylesheet" href="photo-viewer.css?v=responsive">
+  <link rel="stylesheet" href="navigation.css?v=responsive">
+  <link rel="modulepreload" href="hillside.js?v=scroll">
+  <link rel="modulepreload" href="event.js?v=choreography">
+  <link rel="modulepreload" href="navigation.js">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/nunito-var.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/caveat-var.woff2">
+  <link rel="preload" as="image" href="assets/logo/smathhacks-full-color.svg">
+  <link rel="preload" as="image" href="assets/hillside/watts.webp">
+  <link rel="preload" as="image" href="assets/hillside/terrain/far-ridge-right-edge.webp">
+  <link rel="preload" as="image" href="assets/hillside/terrain/middle-hill-left-edge.webp">
   <link rel="preload" as="image" href="assets/mvp/environment/atmosphere/cloud-puff.webp">
   <link rel="preload" as="image" href="assets/mvp/environment/atmosphere/cloud-long.webp">
   <link rel="preload" as="image" href="assets/mvp/environment/atmosphere/cloud-wisp.webp">
-  <link rel="stylesheet" href="carousel.css?v=framed">
-  <link rel="stylesheet" href="hillside.css?v=framed-carousels">
-  <link rel="stylesheet" href="loader.css">
-  <link rel="stylesheet" href="sky-announcements.css">
-  <link rel="stylesheet" href="trail-boards.css?v=track-signpost">
-  <link rel="stylesheet" href="photo-viewer.css">
-  <link rel="stylesheet" href="navigation.css?v=speakers-tba">
 </head>
 <body>
-  <div class="site-loader" role="status" aria-live="polite" aria-busy="true">
-    <div class="loader-sky"></div>
-    <div class="loader-clouds" aria-hidden="true">
-      <span class="loader-cloud" style="left:-6%;top:5%;width:max(38vw,240px);--rise:-45vh;--rise-d:.05s;--rise-t:1.2s;--in:0s;--speed:70;--drift:11s"><img src="assets/mvp/environment/atmosphere/cloud-wisp.webp" alt=""></span>
-      <span class="loader-cloud" style="right:-8%;top:3%;width:max(44vw,260px);--rise:-50vh;--rise-d:0s;--rise-t:1.25s;--in:.08s;--speed:80;--drift:13s"><img src="assets/mvp/environment/atmosphere/cloud-long.webp" alt=""></span>
-      <span class="loader-cloud" style="right:-6%;top:30%;width:max(28vw,170px);--rise:-70vh;--rise-d:.12s;--rise-t:1.35s;--in:.16s;--speed:110;--drift:9s"><img src="assets/mvp/environment/atmosphere/cloud-puff.webp" alt=""></span>
-      <span class="loader-cloud" style="left:-5%;top:36%;width:max(26vw,160px);--rise:-75vh;--rise-d:.18s;--rise-t:1.3s;--in:.12s;--speed:100;--drift:10s"><img src="assets/mvp/environment/atmosphere/cloud-wisp.webp" alt=""></span>
-      <span class="loader-cloud" style="left:6%;bottom:22%;width:max(24vw,150px);--rise:-90vh;--rise-d:.1s;--rise-t:1.45s;--in:.2s;--speed:140;--drift:12s"><img src="assets/mvp/environment/atmosphere/cloud-wisp.webp" alt=""></span>
-      <span class="loader-cloud" style="left:-12%;bottom:-4%;width:max(50vw,300px);--rise:-115vh;--rise-d:.22s;--rise-t:1.6s;--in:.24s;--speed:160;--drift:10s"><img src="assets/mvp/environment/atmosphere/cloud-puff.webp" alt=""></span>
-      <span class="loader-cloud" style="left:26%;bottom:-6%;width:max(52vw,320px);--rise:-120vh;--rise-d:.3s;--rise-t:1.65s;--in:.3s;--speed:170;--drift:14s"><img src="assets/mvp/environment/atmosphere/cloud-long.webp" alt=""></span>
-      <span class="loader-cloud" style="right:-14%;bottom:-2%;width:max(54vw,320px);--rise:-110vh;--rise-d:.16s;--rise-t:1.55s;--in:.28s;--speed:150;--drift:11s"><img src="assets/mvp/environment/atmosphere/cloud-puff.webp" alt=""></span>
-      <span class="loader-cloud" style="left:-8%;top:118%;width:max(46vw,280px);--speed:190;--rise:-60vh;--rise-d:0s;--rise-t:1s;--in:0s;--drift:10s"><img src="assets/mvp/environment/atmosphere/cloud-puff.webp" alt=""></span>
-      <span class="loader-cloud" style="right:-10%;top:150%;width:max(50vw,300px);--speed:210;--rise:-60vh;--rise-d:0s;--rise-t:1s;--in:0s;--drift:10s"><img src="assets/mvp/environment/atmosphere/cloud-long.webp" alt=""></span>
-      <span class="loader-cloud" style="left:30%;top:185%;width:max(34vw,220px);--speed:230;--rise:-60vh;--rise-d:0s;--rise-t:1s;--in:0s;--drift:10s"><img src="assets/mvp/environment/atmosphere/cloud-wisp.webp" alt=""></span>
-    </div>
-    <div class="loader-stage">
-      <img class="loader-logo" src="assets/logo/smathhacks-full-color.svg" alt="SMathHacks 2027" width="1772" height="884">
-      <div class="loader-crew" aria-hidden="true">
-        <img src="assets/hillside/bit-master.webp" alt="" width="480" height="568">
-        <img src="assets/hillside/amp-master.webp" alt="" width="451" height="600">
-        <img src="assets/hillside/bite-master.webp" alt="" width="480" height="540">
-      </div>
-      <div class="loader-cookie" data-loader-cookie aria-hidden="true"></div>
-      <p class="loader-caption" data-loader-caption>Planting the hillside…</p>
-      <p class="loader-percent" data-loader-percent aria-hidden="true">0 bits baked</p>
-    </div>
-  </div>
-  <script>
-    // Fade the loader's art in as soon as it has decoded, without waiting for the rest of the page to parse.
-    (function () {
-      var r = document.documentElement;
-      if (!r.classList.contains('is-loading')) return;
-      var go = function () { if (!r.classList.contains('loader-ready')) { r.classList.add('loader-ready'); window.__loaderShownAt = performance.now(); } };
-      var imgs = document.querySelectorAll('.site-loader img'), left = imgs.length;
-      var one = function () { if (--left <= 0) go(); };
-      [].forEach.call(imgs, function (i) { if (i.complete) one(); else { i.addEventListener('load', one); i.addEventListener('error', one); } });
-      setTimeout(go, 1500);
-    })();
-  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="SMathHacks 2027 home"><img src="assets/logo/smathhacks-full-color.svg" alt="SMathHacks 2027, Bits and Bites" width="1772" height="884"></a>
@@ -86,14 +63,17 @@
   <!-- The page is one tall hillside. hillside.js draws the art and places each copy block in its own
        clearing; the footer hangs on the notice board where the path ends. -->
   <div class="world">
-  <svg class="world-art" id="world-art" aria-hidden="true"></svg>
+  <svg class="world-art" id="world-art" aria-hidden="true">
+    <g data-depth=".54"><g id="clouds"></g></g>
+    <g id="landscape"></g>
+  </svg>
   <main id="main">
 
     <section class="copy hero-copy" id="top" data-copy="hero" aria-labelledby="event-title">
       <p class="eyebrow">A 36-hour hackathon for students, by students</p>
       <h1 class="sr-only" id="event-title">SMathHacks 2027: Bits &amp; Bites</h1>
       <img class="hero-logo" src="assets/logo/smathhacks-full-color.svg" alt="" width="1772" height="884">
-      <p class="hero-line">36 Hours.<br>300+ Hackers.<br>Infinite Creativity.</p>
+      <p class="hero-line"><span>36 Hours.</span> <span>300+ Hackers.</span> <span>Infinite Creativity.</span></p>
       <p class="event-timing" data-fact="dates">March 13–14, 2027</p>
       <p class="hero-eligibility">Open to high school students across North Carolina.</p>
       <div class="hero-actions">
@@ -104,6 +84,7 @@
         <ul aria-label="Sponsors">
           <li><a href="https://www.hudsonrivertrading.com/" target="_blank" rel="noopener"><img src="assets/sponsors/hrt-compact.png" alt="Hudson River Trading" width="240" height="187" data-logo="hrt"></a></li>
           <li><a href="https://sig.com/" target="_blank" rel="noopener"><img src="assets/sponsors/susquehanna.svg" alt="Susquehanna" width="281" height="23" data-logo="susquehanna"></a></li>
+          <li><a href="https://ncidea.org/nc-idea-engage/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-idea-engage.svg" alt="NC IDEA ENGAGE" width="135" height="28" data-logo="nc-idea-engage"></a></li>
           <li><a href="https://www.janestreet.com/" target="_blank" rel="noopener"><img src="assets/sponsors/jane-street.webp" alt="Jane Street" width="900" height="334" data-logo="jane-street"></a></li>
           <li><a href="https://ncinnovation.org/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-innovation.svg" alt="NC Innovation" width="396" height="61" data-logo="nc-innovation"></a></li>
         </ul>
@@ -112,13 +93,11 @@
     </section>
 
     <aside class="sky-flight sky-announcement" aria-label="Countdown to SMathHacks 2027" data-countdown-at="2027-03-13T00:00:00-05:00">
-      <span class="flight-drift">
-        <img class="tow-plane" src="assets/mvp/environment/sky-announcements/tow-plane.webp" alt="" width="700" height="291">
-        <svg class="tow-cord" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q45 14 100 0 M0 6 Q45 18 100 30"/></svg>
-        <span class="tow-banner">
-          <img src="assets/mvp/environment/sky-announcements/registration-banner.webp" alt="" width="1000" height="227">
-          <span class="banner-lettering"><span>Countdown to SMathHacks 2027</span><strong class="banner-clock" aria-hidden="true"><span><b data-countdown-unit="days">—</b>d</span><span><b data-countdown-unit="hours">—</b>h</span><span><b data-countdown-unit="minutes">—</b>m</span><span><b data-countdown-unit="seconds">—</b>s</span></strong></span>
-        </span>
+      <img class="tow-plane" src="assets/mvp/environment/sky-announcements/tow-plane.webp" alt="" width="700" height="291">
+      <svg class="tow-cord" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q45 14 100 0 M0 6 Q45 18 100 30"/></svg>
+      <span class="tow-banner">
+        <img src="assets/mvp/environment/sky-announcements/registration-banner.webp" alt="" width="1000" height="227">
+        <span class="banner-lettering"><span>Countdown to SMathHacks 2027</span><strong class="banner-clock" aria-hidden="true"><span><b data-countdown-unit="days">—</b>d</span><span><b data-countdown-unit="hours">—</b>h</span><span><b data-countdown-unit="minutes">—</b>m</span><span><b data-countdown-unit="seconds">—</b>s</span></strong></span>
       </span>
     </aside>
 
@@ -315,7 +294,7 @@
         </div>
         <div id="faq" class="faq" aria-labelledby="faq-title">
           <h3 id="faq-title">FAQs</h3>
-          <p class="faq-intro">If we haven't answered your question here, please feel free to email <a href="mailto:smathhacks@ncssm.edu">smathhacks@ncssm.edu</a> and take a <a href="https://docs.google.com/document/d/1b3o_mWK17DtvlaATyR4Pa60bpLs0pt1tXk8hC2CcoNc/edit?usp=sharing">look here!</a></p>
+          <p class="faq-intro">If we haven't answered your question here, please feel free to email smathhacks [at] ncssm [dot] edu and take a <a href="https://docs.google.com/document/d/1b3o_mWK17DtvlaATyR4Pa60bpLs0pt1tXk8hC2CcoNc/edit?usp=sharing">look here!</a></p>
           <details><summary>Are you allowed to form a team on the day of SMathHacks?</summary><p>Yes, you will be able to make teams at the start of the hackathon. If you don't have a team in mind, we'll have a team formation event at the start of SMathHacks!</p></details>
           <details><summary>See last year's projects!</summary><p>Explore the <a href="past-events.html#event-2026">2026 winners and projects</a>, or browse earlier years in our <a href="past-events.html">Past Events archive</a>.</p></details>
           <details><summary>What is a “track”, and how do I choose one?</summary><p>Choose the track that best represents your project’s main goal or experience. Projects may fit multiple categories, but you may submit to only one track.</p></details>
@@ -333,13 +312,16 @@
       <div class="sponsor-board-content">
         <p class="eyebrow">Made possible by</p>
         <h2 id="sponsors-title">Our sponsors</h2>
-        <p id="sponsor-status">Interested in sponsoring us? Email <a href="mailto:giving@ncssm.edu">giving@ncssm.edu</a></p>
+        <p id="sponsor-status">Interested in sponsoring us?<br>Email: <strong>smathhacks [at] ncssm [dot] edu</strong></p>
         <div class="sponsor-list sponsor-wall" id="sponsor-list">
           <section class="sponsor-tier" data-rank="1" aria-label="Title sponsor">
             <ul><li><a class="sponsor" href="https://www.hudsonrivertrading.com/" target="_blank" rel="noopener"><img src="assets/sponsors/hrt.png" alt="Hudson River Trading" width="882" height="83"></a><p class="sponsor-caption">Title Sponsor</p></li></ul>
           </section>
-          <section class="sponsor-tier" data-rank="2" aria-label="Sponsor">
-            <ul><li><a class="sponsor" href="https://sig.com/" target="_blank" rel="noopener"><img src="assets/sponsors/susquehanna.svg" alt="Susquehanna" width="281" height="23"></a></li></ul>
+          <section class="sponsor-tier" data-rank="2" aria-label="Sponsors">
+            <ul>
+              <li><a class="sponsor" href="https://sig.com/" target="_blank" rel="noopener"><img src="assets/sponsors/susquehanna.svg" alt="Susquehanna" width="281" height="23"></a></li>
+              <li><a class="sponsor" href="https://ncidea.org/nc-idea-engage/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-idea-engage.svg" alt="NC IDEA ENGAGE" width="135" height="28" data-logo="nc-idea-engage"></a></li>
+            </ul>
           </section>
           <section class="sponsor-tier" data-rank="3" aria-label="Sponsors">
             <ul>
@@ -361,7 +343,7 @@
       </div>
       <div class="finale-contact">
         <a class="finale-host" href="https://www.ncssm.edu/" target="_blank" rel="noopener"><img src="assets/sponsors/ncssm.svg" alt="North Carolina School of Science and Mathematics" width="1091" height="360"></a>
-        <p>Contact: <a href="mailto:smathhacks@ncssm.edu">smathhacks@ncssm.edu</a></p>
+        <p>Contact: <strong>smathhacks [at] ncssm [dot] edu</strong></p>
         <p class="finale-social"><a href="https://www.instagram.com/smathhacks/" target="_blank" rel="noopener"><svg class="ig-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="ig-dot" cx="17.4" cy="6.6" r="1.2"/></svg><span class="sr-only">Instagram: </span>@smathhacks</a></p>
       </div>
       <p class="finale-credit">Made with ❤️ by SMathHacks 2027</p>
@@ -379,11 +361,10 @@
     <div class="gallery-dialog-controls"><button type="button" data-gallery-photo="previous" aria-label="Previous photo">←</button><span data-gallery-photo-label></span><button type="button" data-gallery-photo="next" aria-label="Next photo">→</button></div>
   </dialog>
 
-  <script type="module" src="event.js?v=no-captions"></script>
-  <script type="module" src="hillside.js?v=track-signpost"></script>
-  <script type="module" src="faq.js"></script>
   <script type="module" src="navigation.js"></script>
-  <script type="module" src="loader.js"></script>
+  <script type="module" src="event.js?v=choreography"></script>
+  <script type="module" src="hillside.js?v=scroll"></script>
+  <script type="module" src="faq.js"></script>
   <script type="module" src="archive-carousel.js"></script>
 </body>
 </html>

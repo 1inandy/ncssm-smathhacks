@@ -1,5 +1,9 @@
 # Asset provenance
 
+## NC IDEA ENGAGE — December 12, 2026
+
+`assets/sponsors/nc-idea-engage.svg` is the supplied `NCIDEA-ENGAGE-logo.svg` sponsor mark, used unchanged in the homepage introduction and sponsor board.
+
 ## Past event logos — November 3, 2026
 
 `assets/past-events/logos/` holds the official 2021–2026 event logos, taken from the original Past Events archive (https://smathhacks.ncssm.edu/past-events) and, for 2026, the 2026 event site header. Exports are trimmed to their alpha bounds, capped at 720 px wide, and encoded as WebP; artwork, lettering, and colors are unchanged. Each year's section wears its own site's background: `assets/past-events/backgrounds/smathhacks-2026.webp` (wave), `smathhacks-2025.webp` (space), and `smathhacks-2024.webp` (purple mountains) are uncropped WebP exports of those sites' hero images, at most 1600 px wide. They fade into a solid base color sampled from each image, under a tint for text contrast. 2023 uses `#010101`. The 2025 mark gets a CSS-only white halo so it reads against the space image. Theme names come from each year's Tracks page or Devpost listing (2026 Under the Sea, 2025 Space & Aeronautics, 2024 Environment, 2022 Entrepreneurship); 2023 shows its tagline because no theme was published, and no 2020 logo exists in the archive.
