@@ -9,7 +9,7 @@ const photos = [
   ['IMG_9783.jpg', 'durham-community.webp'],
   ['Ideation.JPG', 'morganton-ideation.webp'],
   ['IMG_9809.JPG', 'durham-hardware.webp'],
-  ['IMG_9876.JPG', 'durham-crew.webp'],
+  ['IMG_2287.JPG', 'smathhacks-photo-frame.webp'],
 ];
 await mkdir(output, { recursive: true });
 for (const [original, filename] of photos) {

@@ -5,14 +5,12 @@
 .gallery-dialog h2{font-family:var(--font-hand);font-size:28px;margin:0}
 .gallery-dialog button{min-width:44px;min-height:44px;padding:6px 12px;background:none;border:1px solid var(--ink);border-radius:5px;color:var(--ink);font:inherit;cursor:pointer}
 .gallery-dialog-image{display:block;width:100%;max-height:65dvh;object-fit:contain}
-.gallery-dialog-caption{text-align:center;margin-top:12px;font-size:15px}
 .gallery-dialog-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px}
 .gallery-dialog [hidden]{display:none!important}
-/* Reserve space for the caption and both sets of controls in short windows. */
+/* Reserve space for both sets of controls in short windows. */
 @media(max-height:680px){
-  .gallery-dialog[open]{display:grid;grid-template-rows:auto minmax(80px,1fr) auto auto;height:calc(100dvh - 24px);padding:8px 12px;gap:6px}
-  .gallery-dialog-header,.gallery-dialog-caption,.gallery-dialog-controls{margin:0}
+  .gallery-dialog[open]{display:grid;grid-template-rows:auto minmax(80px,1fr) auto;height:calc(100dvh - 24px);padding:8px 12px;gap:6px}
+  .gallery-dialog-header,.gallery-dialog-controls{margin:0}
   .gallery-dialog .gallery-dialog-header h2{font-size:23px}
   .gallery-dialog-image{height:100%;min-height:0;max-height:none}
-  .gallery-dialog-caption{font-size:14px;line-height:1.3}
 }

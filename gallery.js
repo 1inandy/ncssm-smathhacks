@@ -16,7 +16,6 @@ function photoViewer() {
     const photo = photos[selected];
     image.hidden = false; error.hidden = true;
     image.src = photo.src; image.alt = photo.alt;
-    dialog.querySelector('[data-gallery-large-caption]').textContent = photo.caption || photo.alt;
     dialog.querySelector('[data-gallery-photo-label]').textContent = `${selected + 1} / ${photos.length}`;
     for (const button of dialog.querySelectorAll('[data-gallery-photo]')) button.disabled = photos.length < 2;
   }
@@ -44,11 +43,11 @@ export function configurePhotoGroups() {
   if (!open) return;
   for (const group of groups) {
     const links = [...group.querySelectorAll('a[href]')].filter(link => link.querySelector('img'));
-    const photos = links.map(link => ({ src: link.getAttribute('href'), alt: link.querySelector('img').alt, caption: link.querySelector('span')?.textContent.trim() }));
+    const photos = links.map(link => ({ src: link.getAttribute('href'), alt: link.querySelector('img').alt }));
     for (const [index, link] of links.entries()) {
       link.removeAttribute('target');
       link.setAttribute('aria-haspopup', 'dialog');
-      link.setAttribute('aria-label', `Open photo ${index + 1}: ${photos[index].caption || photos[index].alt}`);
+      link.setAttribute('aria-label', `Open photo ${index + 1}: ${photos[index].alt}`);
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         event.preventDefault();
@@ -79,7 +78,7 @@ export function configureGallery(config) {
       const li = document.createElement('li'), button = document.createElement('button');
       const thumbnail = document.createElement('img');
       li.className = 'gallery-card'; button.className = 'gallery-photo'; button.type = 'button';
-      button.setAttribute('aria-label', `Open photo ${result.start + offset + 1}: ${photo.caption || photo.alt}`);
+      button.setAttribute('aria-label', `Open photo ${result.start + offset + 1}: ${photo.alt}`);
       thumbnail.className = 'gallery-image'; thumbnail.src = photo.src; thumbnail.alt = photo.alt;
       thumbnail.loading = 'lazy'; thumbnail.width = 600; thumbnail.height = 400;
       // Pinned photos carry no caption; the label above names each one for screen readers.

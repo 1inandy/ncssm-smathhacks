@@ -78,7 +78,6 @@ PHOTO_VIEWER = '''<dialog class="gallery-dialog" data-gallery-dialog aria-labell
     <div class="gallery-dialog-header"><h2 id="gallery-dialog-title">From the gallery</h2><button type="button" data-gallery-close aria-label="Close photo">✕</button></div>
     <img class="gallery-dialog-image" data-gallery-large-image alt="">
     <p data-gallery-error hidden>This photo couldn’t load.</p>
-    <p class="gallery-dialog-caption" data-gallery-large-caption></p>
     <div class="gallery-dialog-controls"><button type="button" data-gallery-photo="previous" aria-label="Previous photo">←</button><span data-gallery-photo-label></span><button type="button" data-gallery-photo="next" aria-label="Next photo">→</button></div>
   </dialog>'''
 
@@ -94,10 +93,10 @@ def page(slug, title, description, eyebrow, intro, art, sections, body, scripts=
   <meta name="description" content="{description}">
   <title>{title} | SMathHacks 2027</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/smathhacks-full-color.svg">
-  <link rel="stylesheet" href="hillside.css?v=assets-tidy">
+  <link rel="stylesheet" href="hillside.css?v=sponsors">
   <link rel="stylesheet" href="navigation.css?v=responsive">
-  <link rel="stylesheet" href="support.css?v=responsive">
-  {'<link rel="stylesheet" href="photo-viewer.css?v=responsive">' if viewer else ''}
+  <link rel="stylesheet" href="support.css?v=photos">
+  {'<link rel="stylesheet" href="photo-viewer.css?v=photos">' if viewer else ''}
 </head>
 <body class="support-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -117,7 +116,7 @@ def page(slug, title, description, eyebrow, intro, art, sections, body, scripts=
   {footer()}
   {PHOTO_VIEWER if viewer else ''}
   <script type="module" src="navigation.js"></script>
-  <script type="module" src="event.js?v=photo-groups"></script>{scripts}
+  <script type="module" src="event.js?v=photos"></script>{scripts}
 </body>
 </html>
 '''
@@ -167,7 +166,7 @@ page("resources", "Resources", "Hackathon essentials, beginner guides, software 
       <section id="first-hackathon" aria-labelledby="first-hackathon-title"><h2 id="first-hackathon-title">Your first hackathon?</h2><p class="section-intro">Start here. You don’t need to have it all figured out before you arrive.</p><div class="announcement"><p class="quiet-note">The learning guides below were shared for SMathHacks 2026. They’re here as references; dates, event rules, and equipment details may change for 2027.</p></div><ul class="resource-list">{first}</ul><div class="inline-links"><a href="index.html#faq">Read the FAQs →</a></div></section>
       <section id="software" aria-labelledby="software-title"><h2 id="software-title">Software &amp; development</h2><ul class="resource-list">{software}</ul></section>
       <section id="hardware" aria-labelledby="hardware-title"><h2 id="hardware-title">Hardware &amp; electronics</h2><ul class="resource-list">{hardware}</ul></section>
-      <section id="keep-building" aria-labelledby="keep-building-title"><h2 id="keep-building-title">Keep your idea growing.</h2><p>Looking for mentorship, funding, or a next step after the hackathon? Explore the Colopy Entrepreneurship Program at NCSSM.</p><a class="trail-link" href="entrepreneurship-in-nc.html">Entrepreneurship in NC →</a><p class="archive-source">Learning links carried over from the <a href="https://smathhacks.ncssm.edu/resources">2026 Resources page</a>. Need a hand? Email smathhacks [at] ncssm [dot] edu.</p></section>''')
+      <section id="keep-building" aria-labelledby="keep-building-title"><h2 id="keep-building-title">Keep your idea growing.</h2><p>Looking for mentorship, funding, or a next step after the hackathon? Explore the Colopy Entrepreneurship Program at NCSSM.</p><a class="trail-link" href="entrepreneurship-in-nc.html">Entrepreneurship in NC →</a><p class="archive-source">Learning links carried over from the <a href="https://smathhacks.ncssm.edu/resources">2026 Resources page</a>. Need a hand? Email smathhacks@ncssm.edu.</p></section>''')
 
 
 photo_alts = {
@@ -185,7 +184,7 @@ page("entrepreneurship-in-nc", "Entrepreneurship in NC", "Keep building after SM
      "Keep your idea growing", "A hackathon can be the beginning of something bigger. Find people, programs, and resources to help you take the next step.",
      illustration("bit-master", "leaf-solar-charger"),
      [("colopy-program", "The Colopy program"), ("next-steps", "Funding &amp; mentorship"), ("program-moments", "Program moments")], f'''
-      <section id="colopy-program" aria-labelledby="colopy-title"><h2 id="colopy-title">The Colopy Entrepreneurship Program at NCSSM</h2><p>Established in 2024 through a gift from the Colopy family, the program helps students explore entrepreneurship through hands-on learning, mentorship, and support for their ideas.</p><p>It brings business principles together with creative problem-solving, helping students develop ventures that respond to real needs in their communities.</p><div class="inline-links"><a href="https://entrepreneurship.ncssm.edu/">Explore the Colopy program ↗</a></div><figure class="program-photo"><img src="assets/entrepreneurship/program-02.webp" alt="{photo_alts[2]}" width="1280" height="884" loading="lazy"><figcaption>From the Colopy program’s student community.</figcaption></figure></section>
+      <section id="colopy-program" aria-labelledby="colopy-title"><h2 id="colopy-title">The Colopy Entrepreneurship Program at NCSSM</h2><p>Established in 2024 through a gift from the Colopy family, the program helps students explore entrepreneurship through hands-on learning, mentorship, and support for their ideas.</p><p>It brings business principles together with creative problem-solving, helping students develop ventures that respond to real needs in their communities.</p><div class="inline-links"><a href="https://entrepreneurship.ncssm.edu/">Explore the Colopy program ↗</a></div><figure class="program-photo"><img src="assets/entrepreneurship/program-02.webp" alt="{photo_alts[2]}" width="1280" height="884" loading="lazy"></figure></section>
       <section id="next-steps" aria-labelledby="next-steps-title"><h2 id="next-steps-title">Take the next step.</h2><div class="program-opportunities"><div><h3>Find funding for your idea</h3><p>The program’s Grants &amp; Resources page explains Accelerator Grants and shares a funding toolkit. Check the program’s current process and eligibility before applying.</p><a class="trail-link" href="https://entrepreneurship.ncssm.edu/grants-resources">Explore grants &amp; resources ↗</a></div><div><h3>Learn with people who’ve done it</h3><p>Explore educational programming and mentorship to develop your idea beyond its first prototype.</p></div><div><h3>Talk through your next move</h3><p>For questions about the program, mentorship, or funding, contact <a href="mailto:entrepreneurship@ncssm.edu">entrepreneurship@ncssm.edu</a>.</p></div></div></section>
       <section id="program-moments" aria-labelledby="program-moments-title"><h2 id="program-moments-title">Ideas out in the world.</h2><p>Presentations, conversations, and celebrations from the program.</p><div class="program-photos" data-photo-group="From the program">{photos}</div></section>''', viewer=True)
 

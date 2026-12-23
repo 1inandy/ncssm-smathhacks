@@ -30,13 +30,13 @@
   <title>SMathHacks 2027 | Bits & Bites</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/smathhacks-full-color.svg">
   <link rel="stylesheet" href="carousel.css?v=framed">
-  <link rel="stylesheet" href="hillside.css?v=scroll">
+  <link rel="stylesheet" href="hillside.css?v=sponsors">
   <link rel="stylesheet" href="sky-announcements.css?v=skyline">
-  <link rel="stylesheet" href="trail-boards.css?v=portrait">
-  <link rel="stylesheet" href="photo-viewer.css?v=responsive">
+  <link rel="stylesheet" href="trail-boards.css?v=photos">
+  <link rel="stylesheet" href="photo-viewer.css?v=photos">
   <link rel="stylesheet" href="navigation.css?v=responsive">
   <link rel="modulepreload" href="hillside.js?v=scroll">
-  <link rel="modulepreload" href="event.js?v=choreography">
+  <link rel="modulepreload" href="event.js?v=photos">
   <link rel="modulepreload" href="navigation.js">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/nunito-var.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/caveat-var.woff2">
@@ -83,6 +83,7 @@
       <div class="hero-sponsors">
         <ul aria-label="Sponsors">
           <li><a href="https://www.hudsonrivertrading.com/" target="_blank" rel="noopener"><img src="assets/sponsors/hrt-compact.png" alt="Hudson River Trading" width="240" height="187" data-logo="hrt"></a></li>
+          <li><a href="https://www.google.com/" target="_blank" rel="noopener"><img src="assets/sponsors/google.png" alt="Google" width="800" height="271" data-logo="google"></a></li>
           <li><a href="https://sig.com/" target="_blank" rel="noopener"><img src="assets/sponsors/susquehanna.svg" alt="Susquehanna" width="281" height="23" data-logo="susquehanna"></a></li>
           <li><a href="https://ncidea.org/nc-idea-engage/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-idea-engage.svg" alt="NC IDEA ENGAGE" width="135" height="28" data-logo="nc-idea-engage"></a></li>
           <li><a href="https://www.janestreet.com/" target="_blank" rel="noopener"><img src="assets/sponsors/jane-street.webp" alt="Jane Street" width="900" height="334" data-logo="jane-street"></a></li>
@@ -123,14 +124,11 @@
           <div class="memory-board-photos" data-photo-group="From the scrapbook">
             <a class="memory-print" href="assets/gallery/closing-ceremony-2026.webp" target="_blank" rel="noopener" aria-label="View the full photo of the SMathHacks 2026 closing ceremony (opens in a new tab)">
               <img src="assets/gallery/closing-ceremony-2026.webp" alt="SMathHacks participants gathered in an auditorium beneath the 2026 closing ceremony screen." width="1920" height="1440" loading="lazy">
-              <span>Durham</span>
             </a>
             <a class="memory-print" href="assets/gallery/smathhacks-staircase.webp" target="_blank" rel="noopener" aria-label="View the full photo of SMathHacks participants in Morganton (opens in a new tab)">
               <img src="assets/gallery/smathhacks-staircase.webp" alt="SMathHacks participants in blue event shirts gathered on a wide indoor staircase in Morganton." width="1920" height="1280" loading="lazy">
-              <span>Morganton</span>
             </a>
           </div>
-          <p class="memory-board-note">Memories from SMathHacks 2026</p>
           <div class="sticker-cluster about-stickers" aria-hidden="true">
             <svg class="sticker sticker-dragonfruit" viewBox="150 95 347 446"><image href="assets/stickers/dragonfruit.png" width="649" height="677"/></svg>
             <svg class="sticker sticker-apple" viewBox="180 150 376 410"><image href="assets/stickers/apple.png" width="747" height="724"/></svg>
@@ -294,7 +292,7 @@
         </div>
         <div id="faq" class="faq" aria-labelledby="faq-title">
           <h3 id="faq-title">FAQs</h3>
-          <p class="faq-intro">If we haven't answered your question here, please feel free to email smathhacks [at] ncssm [dot] edu and take a <a href="https://docs.google.com/document/d/1b3o_mWK17DtvlaATyR4Pa60bpLs0pt1tXk8hC2CcoNc/edit?usp=sharing">look here!</a></p>
+          <p class="faq-intro">If we haven't answered your question here, please feel free to email smathhacks@ncssm.edu and take a <a href="https://docs.google.com/document/d/1b3o_mWK17DtvlaATyR4Pa60bpLs0pt1tXk8hC2CcoNc/edit?usp=sharing">look here!</a></p>
           <details><summary>Are you allowed to form a team on the day of SMathHacks?</summary><p>Yes, you will be able to make teams at the start of the hackathon. If you don't have a team in mind, we'll have a team formation event at the start of SMathHacks!</p></details>
           <details><summary>See last year's projects!</summary><p>Explore the <a href="past-events.html#event-2026">2026 winners and projects</a>, or browse earlier years in our <a href="past-events.html">Past Events archive</a>.</p></details>
           <details><summary>What is a “track”, and how do I choose one?</summary><p>Choose the track that best represents your project’s main goal or experience. Projects may fit multiple categories, but you may submit to only one track.</p></details>
@@ -312,18 +310,21 @@
       <div class="sponsor-board-content">
         <p class="eyebrow">Made possible by</p>
         <h2 id="sponsors-title">Our sponsors</h2>
-        <p id="sponsor-status">Interested in sponsoring us?<br>Email: <strong>smathhacks [at] ncssm [dot] edu</strong></p>
+        <p id="sponsor-status">Interested in sponsoring us?<br>Email: <strong>smathhacks@ncssm.edu</strong></p>
         <div class="sponsor-list sponsor-wall" id="sponsor-list">
           <section class="sponsor-tier" data-rank="1" aria-label="Title sponsor">
             <ul><li><a class="sponsor" href="https://www.hudsonrivertrading.com/" target="_blank" rel="noopener"><img src="assets/sponsors/hrt.png" alt="Hudson River Trading" width="882" height="83"></a><p class="sponsor-caption">Title Sponsor</p></li></ul>
           </section>
-          <section class="sponsor-tier" data-rank="2" aria-label="Sponsors">
+          <section class="sponsor-tier" data-rank="2" aria-label="Google">
+            <ul><li><a class="sponsor" href="https://www.google.com/" target="_blank" rel="noopener"><img src="assets/sponsors/google.png" alt="Google" width="800" height="271" data-logo="google"></a></li></ul>
+          </section>
+          <section class="sponsor-tier" data-rank="3" aria-label="Sponsors">
             <ul>
               <li><a class="sponsor" href="https://sig.com/" target="_blank" rel="noopener"><img src="assets/sponsors/susquehanna.svg" alt="Susquehanna" width="281" height="23"></a></li>
               <li><a class="sponsor" href="https://ncidea.org/nc-idea-engage/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-idea-engage.svg" alt="NC IDEA ENGAGE" width="135" height="28" data-logo="nc-idea-engage"></a></li>
             </ul>
           </section>
-          <section class="sponsor-tier" data-rank="3" aria-label="Sponsors">
+          <section class="sponsor-tier" data-rank="4" aria-label="Sponsors">
             <ul>
               <li><a class="sponsor" href="https://www.janestreet.com/" target="_blank" rel="noopener"><img src="assets/sponsors/jane-street.webp" alt="Jane Street" width="900" height="334" data-logo="jane-street"></a></li>
               <li><a class="sponsor" href="https://ncinnovation.org/" target="_blank" rel="noopener"><img src="assets/sponsors/nc-innovation.svg" alt="NC Innovation" width="396" height="61" data-logo="nc-innovation"></a></li>
@@ -343,7 +344,7 @@
       </div>
       <div class="finale-contact">
         <a class="finale-host" href="https://www.ncssm.edu/" target="_blank" rel="noopener"><img src="assets/sponsors/ncssm.svg" alt="North Carolina School of Science and Mathematics" width="1091" height="360"></a>
-        <p>Contact: <strong>smathhacks [at] ncssm [dot] edu</strong></p>
+        <p>Contact: <strong>smathhacks@ncssm.edu</strong></p>
         <p class="finale-social"><a href="https://www.instagram.com/smathhacks/" target="_blank" rel="noopener"><svg class="ig-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="ig-dot" cx="17.4" cy="6.6" r="1.2"/></svg><span class="sr-only">Instagram: </span>@smathhacks</a></p>
       </div>
       <p class="finale-credit">Made with ❤️ by SMathHacks 2027</p>
@@ -357,12 +358,11 @@
     <div class="gallery-dialog-header"><h2 id="gallery-dialog-title">From the gallery</h2><button type="button" data-gallery-close aria-label="Close photo">✕</button></div>
     <img class="gallery-dialog-image" data-gallery-large-image alt="">
     <p data-gallery-error hidden>This photo couldn’t load.</p>
-    <p class="gallery-dialog-caption" data-gallery-large-caption></p>
     <div class="gallery-dialog-controls"><button type="button" data-gallery-photo="previous" aria-label="Previous photo">←</button><span data-gallery-photo-label></span><button type="button" data-gallery-photo="next" aria-label="Next photo">→</button></div>
   </dialog>
 
   <script type="module" src="navigation.js"></script>
-  <script type="module" src="event.js?v=choreography"></script>
+  <script type="module" src="event.js?v=photos"></script>
   <script type="module" src="hillside.js?v=scroll"></script>
   <script type="module" src="faq.js"></script>
   <script type="module" src="archive-carousel.js"></script>

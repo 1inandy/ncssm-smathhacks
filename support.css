@@ -57,7 +57,6 @@
 .inline-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-underline-offset:5px}
 .program-photo{margin:30px 0 0}
 .program-photo img{display:block;width:100%;height:auto;border-radius:2px}
-.program-photo figcaption{font-size:13px;margin-top:10px}
 .program-opportunities{margin-top:26px}
 .program-opportunities>div+div{margin-top:25px}
 .program-opportunities h3{font-size:22px;margin-bottom:9px}

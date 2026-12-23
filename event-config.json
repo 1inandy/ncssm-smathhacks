@@ -6,23 +6,19 @@
   "gallery": [
     {
       "src": "assets/gallery/durham-community.webp",
-      "alt": "Hackathon participants gathered together on the outdoor steps in Durham.",
-      "caption": "Together in Durham"
+      "alt": "Hackathon participants gathered together on the outdoor steps in Durham."
     },
     {
       "src": "assets/gallery/morganton-ideation.webp",
-      "alt": "A participant maps out project ideas and connections on a whiteboard in Morganton.",
-      "caption": "Big ideas in Morganton"
+      "alt": "A participant maps out project ideas and connections on a whiteboard in Morganton."
     },
     {
       "src": "assets/gallery/durham-hardware.webp",
-      "alt": "Participants build together around a table with a laptop, electronics, and connecting wires in Durham.",
-      "caption": "Bits, wires & teamwork"
+      "alt": "Participants build together around a table with a laptop, electronics, and connecting wires in Durham."
     },
     {
-      "src": "assets/gallery/durham-crew.webp",
-      "alt": "A small group poses outdoors in matching blue SMathHacks shirts in Durham.",
-      "caption": "The blue-shirt crew"
+      "src": "assets/gallery/smathhacks-photo-frame.webp",
+      "alt": "Four people pose together behind a SMathHacks 2026 photo frame."
     }
   ],
   "duration": "36 hours", "schedule": null, "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfUDf5G5AZwn_OvfWHqp_PgylfsILe4HvmaL2Jx0N_BUnYNuA/viewform",

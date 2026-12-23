@@ -1,5 +1,9 @@
 # Asset provenance
 
+## Google and SMathHacks 2026 gallery
+
+The supplied `Google_2015_logo.svg.png` is used unchanged as `assets/sponsors/google.png` in both sponsor areas. The fourth gallery image, `assets/gallery/smathhacks-photo-frame.webp`, is a 1280 × 1920 web export of the supplied `IMG_2287.JPG`. The viewer shows the full portrait.
+
 ## NC IDEA ENGAGE — December 12, 2026
 
 `assets/sponsors/nc-idea-engage.svg` is the supplied `NCIDEA-ENGAGE-logo.svg` sponsor mark, used unchanged in the homepage introduction and sponsor board.
