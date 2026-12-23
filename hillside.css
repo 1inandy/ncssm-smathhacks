@@ -58,23 +58,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--forest);outline-off
 .registration-state{font-size:13px}
 .registration-note{margin:0;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--forest);font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--forest)}
 /* A quiet credit line under the call to action; the full billboard is further down the trail. */
-.hero-sponsors{position:relative;z-index:1;width:max-content;max-width:min(450px,42vw);margin-top:16px;text-align:left}
-.hero-sponsors ul{margin:0;padding:0;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.hero-sponsors{position:relative;z-index:1;width:min(430px,42vw);container-type:inline-size;margin-top:16px;text-align:left}
+.hero-sponsors ul{margin:0;padding:0;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:12px 4%}
 .hero-sponsors li,.hero-sponsors li a{display:flex}
 .hero-sponsors li a{transition:transform .2s cubic-bezier(.3,.7,.4,1)}
 .hero-sponsors li a:hover{transform:translateY(-2px)}
 .hero-sponsors img{display:block;width:auto}
-.hero-sponsors [data-logo="hrt"]{height:52px}
-.hero-sponsors [data-logo="susquehanna"]{height:14px}
-.hero-sponsors [data-logo="nc-idea-engage"]{height:27px;filter:drop-shadow(0 0 0 #025157)}
-.hero-sponsors [data-logo="jane-street"]{height:36px}
-.hero-sponsors [data-logo="nc-innovation"]{height:20px}
-@media(min-width:760px) and (max-width:969px){
-  .hero-sponsors ul{gap:12px 1.5vw}
-  .hero-sponsors [data-logo="nc-idea-engage"]{height:2.75vw}
-  .hero-sponsors [data-logo="jane-street"]{height:3.6vw}
-  .hero-sponsors [data-logo="nc-innovation"]{height:2.25vw}
-}
+/* Keep the six wordmarks in two rows, scaled to the space above the ridge. */
+.hero-sponsors [data-logo="hrt"]{height:12.5cqw}
+.hero-sponsors [data-logo="google"]{height:10cqw}
+.hero-sponsors [data-logo="susquehanna"]{height:3.55cqw}
+.hero-sponsors [data-logo="nc-idea-engage"]{height:6.8cqw;filter:drop-shadow(0 0 0 #025157)}
+.hero-sponsors [data-logo="jane-street"]{height:8.8cqw}
+.hero-sponsors [data-logo="nc-innovation"]{height:5cqw}
 /* Leave room for both rows above the hills on shorter laptop screens. */
 @media(min-width:760px) and (max-height:960px){
   .copy.hero-copy{margin-top:98px}
@@ -84,13 +80,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--forest);outline-off
   .hero-actions{margin-top:16px}
 }
 @media(max-width:759px){
-  .hero-sponsors{max-width:min(400px,100vw - 40px);margin-inline:auto}
-  .hero-sponsors ul{gap:9px min(3vw,20px)}
-  .hero-sponsors [data-logo="hrt"]{height:min(12vw,52px)}
-  .hero-sponsors [data-logo="susquehanna"]{height:min(3.5vw,14px)}
-  .hero-sponsors [data-logo="nc-idea-engage"]{height:min(6vw,24px)}
-  .hero-sponsors [data-logo="jane-street"]{height:min(8vw,36px)}
-  .hero-sponsors [data-logo="nc-innovation"]{height:min(4.5vw,20px)}
+  .hero-sponsors{width:min(400px,100%);margin-inline:auto}
+  .hero-sponsors ul{row-gap:9px}
 }
 .hero-sponsors-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--forest);text-underline-offset:3px}
 .hero-sponsors-link:hover{text-decoration-thickness:2px}
@@ -158,9 +149,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--forest);outline-off
 .memory-print::before{content:'';position:absolute;left:50%;top:-5px;z-index:1;width:10px;height:10px;border:1px solid var(--ink);border-radius:50%;background:#b8523e;box-shadow:1px 2px 1px #65271366,inset 1px 1px 0 #efb19a}
 .memory-print:nth-child(2)::before{background:var(--forest);box-shadow:1px 2px 1px #65271366,inset 1px 1px 0 #a7c957}
 .memory-print img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#eee6d5}
-.memory-print span{display:block;padding-top:5px;font:500 clamp(12px,1.15vw,16px)/1.15 var(--font-hand);text-align:center}
 .memory-print:hover,.memory-print:focus-visible{z-index:2;transform:translateY(-4px) rotate(0);box-shadow:4px 8px 6px #65271355}
-.memory-board-note{margin:18px auto 0!important;max-width:30ch;font:600 clamp(14px,1.3vw,18px)/1.2 var(--font-hand);text-align:center}
 .about-stickers{position:absolute;inset:0}
 .about-stickers .sticker-dragonfruit{left:-36px;bottom:-30px;width:66px;transform:rotate(-14deg)}
 .about-stickers .sticker-apple{right:-28px;top:-27px;width:58px;transform:rotate(14deg)}
@@ -251,14 +240,16 @@ a.sponsor:hover{transform:translateY(-2px)}
 #sponsors .sponsor-wall .sponsor img{display:block;height:auto;max-height:none;max-width:none}
 #sponsors .sponsor-wall [data-rank="1"] li{width:100%}
 #sponsors .sponsor-wall [data-rank="1"] img{width:min(660px,100%)}
+#sponsors .sponsor-wall [data-rank="2"] li{width:min(270px,55%)}
+#sponsors .sponsor-wall [data-rank="2"] img{width:100%}
 #sponsors .sponsor-wall [data-rank] .sponsor{width:100%}
-#sponsors .sponsor-wall [data-rank="2"] ul{display:grid;grid-template-columns:3fr 2fr;column-gap:7%;max-width:760px;margin:auto}
-#sponsors .sponsor-wall [data-rank="3"] ul{display:grid;grid-template-columns:28% 36%;column-gap:9%;max-width:760px;margin:auto}
-#sponsors .sponsor-wall :is([data-rank="2"],[data-rank="3"]) img{width:100%}
+#sponsors .sponsor-wall [data-rank="3"] ul{display:grid;grid-template-columns:3fr 2fr;column-gap:7%;max-width:760px;margin:auto}
+#sponsors .sponsor-wall [data-rank="4"] ul{display:grid;grid-template-columns:28% 36%;column-gap:9%;max-width:760px;margin:auto}
+#sponsors .sponsor-wall :is([data-rank="3"],[data-rank="4"]) img{width:100%}
 @media(max-width:599px){
-  #sponsors .sponsor-wall [data-rank="2"] ul{grid-template-columns:84%}
+  #sponsors .sponsor-wall [data-rank="3"] ul{grid-template-columns:84%}
   #sponsors .sponsor-wall img[data-logo="nc-idea-engage"]{width:68%}
-  #sponsors .sponsor-wall [data-rank="3"] ul{grid-template-columns:40% 51%}
+  #sponsors .sponsor-wall [data-rank="4"] ul{grid-template-columns:40% 51%}
 }
 .sponsor-caption{margin:14px 0 0;font-family:var(--font-body);font-size:12px;font-weight:600;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.6}
 @media(max-width:759px){
@@ -296,7 +287,8 @@ a.sponsor:hover{transform:translateY(-2px)}
   .arriving .hero-sponsors li:nth-child(3){animation-delay:.16s}
   .arriving .hero-sponsors li:nth-child(4){animation-delay:.24s}
   .arriving .hero-sponsors li:nth-child(5){animation-delay:.32s}
-  .arriving .hero-sponsors-link{animation:write-on .45s .42s backwards}
+  .arriving .hero-sponsors li:nth-child(6){animation-delay:.4s}
+  .arriving .hero-sponsors-link{animation:write-on .45s .5s backwards}
   .arriving .sky-flight{animation:fly-in 1.6s cubic-bezier(.22,.55,.36,1) backwards}
   .arriving .cloud-entry{animation:cloud-in 2.1s cubic-bezier(.19,.65,.25,1) var(--lag) backwards}
   .arriving :is(.site-header,.hero-copy>*,.sky-flight):not(.has-arrived),
@@ -356,17 +348,15 @@ a.sponsor:hover{transform:translateY(-2px)}
   .memory-board-frame{padding:16px 12px 14px;border-width:10px}
   .memory-board h3{font-size:25px}
   .memory-board-photos{gap:12px}
-  .memory-board-note{font-size:17px}
   .about-stickers .sticker-dragonfruit{left:-26px;width:55px}
   .about-stickers .sticker-apple{right:-19px;width:50px}
   [id]{scroll-margin-top:76px}
 }
 @media (orientation:portrait){
-  .copy.hero-copy,.finale-copy,.sponsor-board-content{text-align:left}
-  .hero-copy :is(.eyebrow,.event-timing,.hero-eligibility),.hero-sponsors,.finale-copy>p{margin-inline:0}
+  .copy.hero-copy{text-align:left}
+  .hero-copy :is(.eyebrow,.event-timing,.hero-eligibility),.hero-sponsors{margin-inline:0}
   .hero-copy .hero-logo{margin-left:-4px}
   .hero-line,.hero-actions{justify-content:flex-start}
-  .finale-contact,.sponsor-board-content{align-items:flex-start}
 }
 @media(max-width:380px), (min-width:760px) and (max-width:900px){
   .hero-actions{gap:6px}

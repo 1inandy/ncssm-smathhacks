@@ -1,7 +1,7 @@
 // Event facts and registration state from event-config.json. Independent of the illustration:
 // if the hillside fails, the page still shows confirmed details and the right call to action.
 import { configureCountdown } from './countdown.js?v=banner';
-import { configureGallery, configurePhotoGroups } from './gallery.js?v=no-captions';
+import { configureGallery, configurePhotoGroups } from './gallery.js?v=photos';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
@@ -122,7 +122,7 @@ function renderResourceLinks(config) {
 }
 
 async function applyConfig() {
-  const response = await fetch('./event-config.json');
+  const response = await fetch('./event-config.json?v=photos');
   if (!response.ok) throw Error('Event configuration unavailable');
   const config = await response.json();
   window.eventConfig = config;
