@@ -353,11 +353,10 @@ a.sponsor:hover{transform:translateY(-2px)}
   [id]{scroll-margin-top:76px}
 }
 @media (orientation:portrait){
-  .copy.hero-copy,.finale-copy,.sponsor-board-content{text-align:left}
-  .hero-copy :is(.eyebrow,.event-timing,.hero-eligibility),.hero-sponsors,.finale-copy>p{margin-inline:0}
+  .copy.hero-copy{text-align:left}
+  .hero-copy :is(.eyebrow,.event-timing,.hero-eligibility),.hero-sponsors{margin-inline:0}
   .hero-copy .hero-logo{margin-left:-4px}
   .hero-line,.hero-actions{justify-content:flex-start}
-  .finale-contact,.sponsor-board-content{align-items:flex-start}
 }
 @media(max-width:380px), (min-width:760px) and (max-width:900px){
   .hero-actions{gap:6px}
